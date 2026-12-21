@@ -6,6 +6,7 @@ import { signOut } from "next-auth/react";
 import {
   ChevronDown,
   ClipboardList,
+  FileText,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -138,6 +139,19 @@ export function PortalAccountMenu({
                 >
                   <UserRound className="h-4 w-4" aria-hidden="true" />
                   <span>{tNav("account")}</span>
+                </Link>
+                <Link
+                  role="menuitem"
+                  href="/account#orders"
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-[38px] items-center gap-2.5 rounded-xl px-3 text-xs font-medium text-ink-muted transition-colors hover:bg-surface-warm hover:text-ink"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {locale === "bn"
+                      ? "আমার অর্ডার ও বিবরণী"
+                      : "My Orders & Statement"}
+                  </span>
                 </Link>
               </div>
 

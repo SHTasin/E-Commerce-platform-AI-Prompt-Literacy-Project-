@@ -6,30 +6,30 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 51
-- **Human prompts (`P-NNN`):** 20
+- **Entries in this file:** 52
+- **Human prompts (`P-NNN`):** 21
 - **Delegated prompts (`SA-NNN`):** 31
-- **Entry IDs:** P-109 – P-176 (human) · SA-128 – SA-288 (delegated)
-- **Share of all prompts:** 51 / 467
-- **Generated:** 2026-12-21 12:08 (+06:00)
+- **Entry IDs:** P-109 – P-179 (human) · SA-128 – SA-288 (delegated)
+- **Share of all prompts:** 52 / 469
+- **Generated:** 2026-12-21 12:15 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 51** — 20 human (`P-NNN`) + 31 delegated (`SA-NNN`)
+**Total entries: 52** — 21 human (`P-NNN`) + 31 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 20 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 21 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 31 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 13 |
+| `opencode/deepseek-v4.1-flash-free` | 14 |
 | `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 12 |
 | `mimo-v2.6-flash-free` | 6 |
 | `deepseek-v4.1-flash-free` | 5 |
@@ -45,13 +45,13 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 51 |
+| `OpenCode` | 52 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode` | 20 |
+| `OpenCode` | 21 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
 | `OpenCode CLI (opencode v2.6.4)` | 15 |
 
@@ -59,7 +59,7 @@
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 49 |
+| `Default` | 50 |
 | `High` | 2 |
 
 ### Counts by status
@@ -67,11 +67,11 @@
 | Status | Entries |
 |---|---:|
 | `completed (exit 0)` | 25 |
-| `logged (human prompt)` | 20 |
+| `logged (human prompt)` | 21 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 | `completed (exit 1)` | 2 |
 
-## Human Prompts (`P-NNN`) — 20
+## Human Prompts (`P-NNN`) — 21
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -656,6 +656,44 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > Implement Trust Pack 3 (TR-07, TR-09, TR-10) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Follow repo conventions carefully (Zod validation, import 'server-only' where appropriate, asUser() RLS for authenticated DB reads): 1. TR-10 Contact form client component app/src/components/ContactInquiryForm.tsx bilingual EN/BN, query params via props from contact/page.tsx, topics order_support/return_request/maker_question/general, fields name/email/topic/optional orderNumber/optional maker-product read-only badge/message, client validation + honest demo-mode confirmation banner (no fake email sent), summary with links to /track and /returns. 2. TR-07 fix Message Maker dead-ends in ProductDetailView.tsx and MakersDirectory.tsx to link to /contact?... 3. TR-09 GET /api/account/orders with auth() + asUser() RLS, up to 20 recent orders; AccountPortal.tsx My Orders card with empty state and Request Return link; ensure /track allows authenticated owners to view their own order.
 
 **Outcome:** (P-176) Implemented TR-10 (`ContactInquiryForm.tsx` + contact page query-param wiring), TR-07 (ProductDetailView/MakersDirectory Message Maker links to `/contact?...`), and TR-09 (`GET /api/account/orders` via auth()+asUser() RLS, My Orders card in AccountPortal, track page owner lookup). `pnpm check:no-hex && pnpm typecheck && pnpm lint` pass (1 pre-existing warning).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-179`)
+
+### P-179 · 2026-12-21 12:15 (+06:00) · Harness: `OpenCode` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d68c2ca2bffeUYRWmM5BbdXVeo`
+
+**Prompt (verbatim):**
+
+> Implement a unified Order List and Statement of Previous Purchases for signed-in buyers in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/):
+>
+> 1. Enrich GET /api/account/orders (app/src/app/api/account/orders/route.ts):
+>    - Keep auth() guard (401 JSON if unauthenticated) and asUser({ userId, role }, ...) RLS scoping.
+>    - Raise limit to 50 recent orders.
+>    - Select id, number, status, subtotalPaisa, shippingPaisa, discountPaisa, taxPaisa, totalPaisa, currency, createdAt, and addressSnapshot.
+>    - Safely parse addressSnapshot.itemsJson (if string) into a clean typed items array ({ sku, productTitleEn, productTitleBn, variantLabelEn, variantLabelBn, quantity, unitPricePaisa }) — do NOT return raw addressSnapshot or phone/street details from the list endpoint.
+>    - Return { orders, summary: { totalOrders, deliveredCount, activeCount, cancelledOrRefundedCount, totalSpentPaisa, deliveredSpentPaisa, totalShippingPaisa, totalDiscountPaisa } } where totalSpentPaisa excludes cancelled and refunded orders.
+>
+> 2. Create app/src/components/AccountOrdersStatement.tsx ('use client', bilingual EN/BN, token-only styling):
+>    - Fetches GET /api/account/orders on mount (handles loading, error, empty state with link to /shop).
+>    - Has id='orders' anchor.
+>    - Section A — Statement of Previous Purchases:
+>      * 4 clean KPI cards: Total Orders, Total Spent (BDT, excl. cancelled/refunded), Delivered, Cancelled/Refunded.
+>      * Filter pills: All | Active | Delivered | Cancelled/Refunded.
+>      * Action buttons: 'Print / Save PDF' (window.print()) and 'Download CSV' (safe client-side CSV export — neutralize formula injection by prefixing values starting with =, +, -, @, tab, or CR with a single quote).
+>      * Clean statement table (responsive overflow-x-auto): Date, Order #, Items Count, Subtotal, Shipping, Discount, Total, Status.
+>    - Section B — My Orders List:
+>      * Single unified list of the buyer's filtered orders with status badge, order number, date, total BDT, expandable/toggleable item details (title EN/BN, variant, SKU, qty × unit price), 'Track Order' link (/track?order=...), and 'Request Return' link (/contact?topic=return&order=...) for delivered orders.
+>    - Use formatPaisaToBdt from '@/lib/format' and existing token classes (haat-glass, bg-bg, bg-surface, bg-surface-warm, text-ink, text-ink-muted, border-border, text-primary, text-success, text-danger, tabular-price).
+>
+> 3. Wire into app/src/components/AccountPortal.tsx:
+>    - Replace the existing simpler 'My Orders' card inside AccountPortal.tsx with <AccountOrdersStatement locale={locale} userName={user.name ?? ''} userEmail={user.email ?? ''} />. Keep all existing auth/address book logic untouched.
+>
+> 4. Inspect app/src/components/PortalAccountMenu.tsx and, when userRole === 'customer' (or any signed-in user), include a subtle 'My Orders & Statement' link pointing to /account#orders if appropriate.
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Outcome:** _pending_
 
 ## Delegated Prompts (`SA-NNN`) — 31
 

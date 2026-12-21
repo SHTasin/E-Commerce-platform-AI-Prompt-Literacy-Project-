@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 402
-- **Human prompts (`P-NNN`):** 158
+- **Entries in this file:** 403
+- **Human prompts (`P-NNN`):** 159
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-177 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 402 / 467
-- **Generated:** 2026-12-21 12:08 (+06:00)
+- **Entry IDs:** P-001 – P-178 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 403 / 469
+- **Generated:** 2026-12-21 12:15 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 402** — 158 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 403** — 159 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 158 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 159 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -40,7 +40,7 @@
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium (Medium)` | 6 |
+| `Gemini Helium (Medium)` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -50,7 +50,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 402 |
+| `Antigravity` | 403 |
 
 ### Counts by role (delegated prompts)
 
@@ -174,7 +174,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 64 |
+| `antigravity` | 65 |
 
 ### Counts by effort
 
@@ -183,7 +183,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 64 |
+| `medium` | 65 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -191,7 +191,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 158 |
+| `logged (human prompt)` | 159 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -314,7 +314,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 158
+## Human Prompts (`P-NNN`) — 159
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2217,7 +2217,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > logins are not working with the demo account credentials
 
-**Outcome:** PENDING: investigating demo login credentials, auth.ts, DB seed, and runtime env
+**Outcome:** Found root cause: AUTH_URL was unset inside Docker Compose with HOSTNAME=0.0.0.0, causing Auth.js v5 to redirect to http://0.0.0.0:3000 instead of http://localhost:3005 (blocked by CSP connect-src 'self'). Fixed docker-compose.yml and docker-compose.ghcr.yml to set AUTH_URL=http://localhost:${PORT:-3000}, NEXT_PUBLIC_APP_URL, and AUTH_TRUST_HOST=true; recreated app container and verified ayesha@haat.demo and admin@haat.demo return 302 to http://localhost:3005 with valid session cookie.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-178`)
+
+### P-178 · 2026-12-21 12:14 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> there should be one order list that what i have order. there should be also a statement of previous purchases
+
+**Outcome:** PENDING: enriching /api/account/orders and building Order List + printable/CSV Purchase Statement via OpenCode DeepSeek, then rebuilding Docker app
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

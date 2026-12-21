@@ -725,3 +725,28 @@
     transition: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Print / Save PDF — purchase statements (Account → Orders & Statement)
+   --------------------------------------------------------------------------- */
+@media print {
+  .haat-print-hide {
+    display: none !important;
+  }
+
+  .haat-glass,
+  .haat-card-elevated,
+  .haat-card-shadow {
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .haat-stagger > *,
+  .haat-anim-fade-up,
+  .haat-anim-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

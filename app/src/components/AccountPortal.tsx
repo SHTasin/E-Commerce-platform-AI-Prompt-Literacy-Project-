@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { signIn, signOut } from "next-auth/react";
-import { MapPin, Package, PackagePlus, RotateCcw, Trash2 } from "lucide-react";
+import { MapPin, PackagePlus, Trash2 } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { PortalOptionsNav } from "@/components/panels/PortalOptionsNav";
 import {
@@ -12,8 +12,8 @@ import {
   getDistrictsByDivision,
   getUpazilasByDistrict,
 } from "@/lib/bd-geo";
-import { formatPaisaToBdt } from "@/lib/format";
 import { getPanelRouteForRole, isHaatRole } from "@/lib/rbac";
+import { AccountOrdersStatement } from "./AccountOrdersStatement";
 import { SiteHeader } from "./SiteHeader";
 
 interface AddressRecord {
@@ -28,72 +28,6 @@ interface AddressRecord {
   postcode: string;
   country: string;
   isDefault: boolean;
-}
-
-interface OrderRecord {
-  id: string;
-  number: string;
-  status: string;
-  totalPaisa: number;
-  currency: string;
-  createdAt: string;
-}
-
-const ORDER_STATUS_META: Record<
-  string,
-  { en: string; bn: string; badge: string }
-> = {
-  pending_payment: {
-    en: "Pending Payment",
-    bn: "পেমেন্ট অপেক্ষমাণ",
-    badge: "border-warning/40 bg-warning/10 text-warning",
-  },
-  paid: {
-    en: "Paid",
-    bn: "পেমেন্ট সম্পন্ন",
-    badge: "border-primary/30 bg-primary/5 text-primary",
-  },
-  cod_confirmed: {
-    en: "COD Confirmed",
-    bn: "COD নিশ্চিত",
-    badge: "border-primary/30 bg-primary/5 text-primary",
-  },
-  processing: {
-    en: "Processing",
-    bn: "প্রক্রিয়াজাত হচ্ছে",
-    badge: "border-primary/30 bg-primary/5 text-primary",
-  },
-  shipped: {
-    en: "Shipped",
-    bn: "পরিবহনে",
-    badge: "border-primary/30 bg-primary/5 text-primary",
-  },
-  delivered: {
-    en: "Delivered",
-    bn: "পৌঁছে গেছে",
-    badge: "border-success/40 bg-success/10 text-success",
-  },
-  cancelled: {
-    en: "Cancelled",
-    bn: "বাতিল হয়েছে",
-    badge: "border-danger/40 bg-danger/10 text-danger",
-  },
-  refunded: {
-    en: "Refunded",
-    bn: "রিফান্ড হয়েছে",
-    badge: "border-danger/40 bg-danger/10 text-danger",
-  },
-};
-
-function orderStatusMeta(status: string, locale: "en" | "bn") {
-  const meta = ORDER_STATUS_META[status];
-  if (!meta) {
-    return {
-      label: status,
-      badge: "border-border bg-surface text-ink-muted",
-    };
-  }
-  return { label: locale === "bn" ? meta.bn : meta.en, badge: meta.badge };
 }
 
 export function AccountPortal({
@@ -120,9 +54,6 @@ export function AccountPortal({
 
   // Address Book state
   const [addresses, setAddresses] = useState<AddressRecord[]>([]);
-  const [ordersList, setOrdersList] = useState<OrderRecord[]>([]);
-  const [ordersLoading, setOrdersLoading] = useState(false);
-  const [ordersLoaded, setOrdersLoaded] = useState(false);
   const [label, setLabel] = useState("Home");
   const [recipientName, setRecipientName] = useState(user?.name ?? "");
   const [addrPhone, setAddrPhone] = useState("+8801711000000");
@@ -152,30 +83,9 @@ export function AccountPortal({
     }
   }, [user, locale]);
 
-  const loadOrders = useCallback(async () => {
-    if (!user) return;
-    setOrdersLoading(true);
-    try {
-      const res = await fetch("/api/account/orders", { cache: "no-store" });
-      if (res.ok) {
-        const data = (await res.json()) as { orders: OrderRecord[] };
-        if (Array.isArray(data.orders)) setOrdersList(data.orders);
-      }
-    } catch {
-      // Non-blocking: the My Orders card falls back to its empty state.
-    } finally {
-      setOrdersLoading(false);
-      setOrdersLoaded(true);
-    }
-  }, [user]);
-
   useEffect(() => {
     void loadAddresses();
   }, [loadAddresses]);
-
-  useEffect(() => {
-    void loadOrders();
-  }, [loadOrders]);
 
   async function handleAuthSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -674,100 +584,13 @@ export function AccountPortal({
               </form>
             </section>
 
-            <section className="haat-card-elevated rounded-2xl p-6 lg:col-span-12">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="inline-flex items-center gap-2 font-display text-xl font-medium text-ink">
-                  <Package className="h-5 w-5 text-primary" aria-hidden="true" />
-                  {locale === "bn" ? "আমার অর্ডার" : "My Orders"}
-                </h2>
-                <span className="text-xs text-ink-muted">
-                  {locale === "bn" ? "সর্বশেষ ২০টি অর্ডার" : "Latest 20 orders"}
-                </span>
-              </div>
-
-              {(ordersLoading || !ordersLoaded) && (
-                <p className="mt-4 text-xs text-ink-muted" role="status">
-                  {locale === "bn" ? "অর্ডার লোড হচ্ছে…" : "Loading your orders…"}
-                </p>
-              )}
-
-              {ordersLoaded && ordersList.length === 0 && (
-                <div className="mt-4 flex flex-col items-center rounded-xl border border-border bg-bg p-6 text-center text-xs text-ink-muted">
-                  <Image
-                    src="/assets/empty-states/empty-orders.svg"
-                    alt=""
-                    width={72}
-                    height={72}
-                    loading="lazy"
-                    unoptimized
-                    className="mb-3"
-                  />
-                  <p className="font-medium text-ink">
-                    {locale === "bn" ? "এখনো কোনো অর্ডার নেই" : "No orders yet"}
-                  </p>
-                  <p className="mt-1">
-                    {locale === "bn"
-                      ? "আপনার প্রথম অর্ডার দিলে সেটি এখানে দেখা যাবে।"
-                      : "Once you place your first order, it will appear here."}
-                  </p>
-                  <Link
-                    href="/shop"
-                    className="haat-press mt-4 inline-flex min-h-[44px] items-center justify-center rounded-md bg-primary px-5 text-xs font-medium text-primary-fg hover:bg-primary-hover"
-                  >
-                    {locale === "bn" ? "দোকানে যান" : "Browse the shop"}
-                  </Link>
-                </div>
-              )}
-
-              {ordersList.length > 0 && (
-                <ul className="haat-stagger mt-4 space-y-3">
-                  {ordersList.map((order) => {
-                    const statusMeta = orderStatusMeta(order.status, locale);
-                    return (
-                      <li
-                        key={order.id}
-                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-bg p-4 text-xs"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-mono text-sm font-medium text-ink">
-                            #{order.number}
-                          </p>
-                          <p className="mt-1 text-ink-muted">
-                            {new Date(order.createdAt).toLocaleDateString(
-                              locale === "bn" ? "bn-BD" : "en-GB"
-                            )}
-                            {" · "}
-                            {formatPaisaToBdt(order.totalPaisa, locale)}
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium ${statusMeta.badge}`}
-                          >
-                            {statusMeta.label}
-                          </span>
-                          <Link
-                            href={`/track?order=${encodeURIComponent(order.number)}`}
-                            className="haat-press inline-flex min-h-[44px] items-center rounded-md border border-border px-3.5 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm"
-                          >
-                            {locale === "bn" ? "ট্র্যাক করুন" : "Track order"}
-                          </Link>
-                          {order.status === "delivered" && (
-                            <Link
-                              href={`/contact?topic=return&order=${encodeURIComponent(order.number)}`}
-                              className="haat-press inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-success/40 bg-success/10 px-3.5 text-xs font-medium text-success hover:border-success"
-                            >
-                              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                              {locale === "bn" ? "রিটার্নের অনুরোধ" : "Request Return"}
-                            </Link>
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
+            <div className="lg:col-span-12">
+              <AccountOrdersStatement
+                locale={locale}
+                userName={user.name ?? ""}
+                userEmail={user.email ?? ""}
+              />
+            </div>
           </div>
         )}
       </main>
