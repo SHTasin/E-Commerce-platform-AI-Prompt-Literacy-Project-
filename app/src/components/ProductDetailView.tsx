@@ -377,13 +377,32 @@ export function ProductDetailView({
               {title}
             </h1>
             <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-ink-muted">
-              <span className="inline-flex items-center gap-1 font-medium text-ink">
-                <Star
-                  className="h-3.5 w-3.5 fill-marigold text-marigold"
-                  aria-hidden="true"
-                />
-                {product.rating.toFixed(1)} ({product.reviewCount})
-              </span>
+              {reviewsLoading ? (
+                <span className="text-ink-muted">{t("reviewsLoading")}</span>
+              ) : reviewsError ? (
+                <span className="text-ink-muted">
+                  {t("reviewsUnavailable")}
+                </span>
+              ) : totalCount > 0 ? (
+                <span className="inline-flex items-center gap-1 font-medium text-ink">
+                  <Star
+                    className="h-3.5 w-3.5 fill-marigold text-marigold"
+                    aria-hidden="true"
+                  />
+                  {averageRating.toFixed(1)} ({totalCount})
+                </span>
+              ) : (
+                <a
+                  href="#pdp-reviews-heading"
+                  className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
+                >
+                  <Star
+                    className="h-3.5 w-3.5 fill-marigold text-marigold"
+                    aria-hidden="true"
+                  />
+                  {t("reviewsNoneYet")}
+                </a>
+              )}
               <span>·</span>
               <span>
                 {t("makerLabel")}:{" "}
@@ -633,18 +652,20 @@ export function ProductDetailView({
             >
               {t("reviewsTitle")}
             </h2>
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-ink-muted">
-              <Star
-                className="h-4 w-4 fill-marigold text-marigold"
-                aria-hidden="true"
-              />
-              <span className="font-medium text-ink">
-                {t("reviewsSummary", {
-                  average: averageRating.toFixed(1),
-                  count: totalCount,
-                })}
-              </span>
-            </p>
+            {!reviewsLoading && !reviewsError && totalCount > 0 && (
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-ink-muted">
+                <Star
+                  className="h-4 w-4 fill-marigold text-marigold"
+                  aria-hidden="true"
+                />
+                <span className="font-medium text-ink">
+                  {t("reviewsSummary", {
+                    average: averageRating.toFixed(1),
+                    count: totalCount,
+                  })}
+                </span>
+              </p>
+            )}
           </div>
         </div>
 

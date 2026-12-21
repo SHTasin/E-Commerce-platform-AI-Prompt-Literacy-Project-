@@ -21,26 +21,41 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
             <BrandWordmark locale={locale} />
             <p className="mt-4 max-w-md text-sm text-ink-muted">{t("about")}</p>
             <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-muted">
-              <span className="inline-flex items-center gap-1.5">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-1.5 hover:text-ink hover:underline"
+              >
                 <Headphones className="h-4 w-4 text-primary" aria-hidden="true" />
                 {t("customerSupport")}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
+              </Link>
+              <Link
+                href="/returns"
+                className="inline-flex items-center gap-1.5 hover:text-ink hover:underline"
+              >
                 <RotateCcw className="h-4 w-4 text-success" aria-hidden="true" />
                 {t("easyReturns")}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
+              </Link>
+              <Link
+                href="/shipping"
+                className="inline-flex items-center gap-1.5 hover:text-ink hover:underline"
+              >
                 <Truck className="h-4 w-4 text-success" aria-hidden="true" />
                 {t("openBox")}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
+              </Link>
+              <Link
+                href="/privacy"
+                className="inline-flex items-center gap-1.5 hover:text-ink hover:underline"
+              >
                 <Wallet className="h-4 w-4 text-primary" aria-hidden="true" />
                 {t("sslcommerz")}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
+              </Link>
+              <Link
+                href="/privacy"
+                className="inline-flex items-center gap-1.5 hover:text-ink hover:underline"
+              >
                 <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />
                 {t("privacy")}
-              </span>
+              </Link>
             </div>
           </div>
 
@@ -92,14 +107,37 @@ export function Footer({ locale }: { locale: "en" | "bn" }) {
             <p className="mt-3 text-xs text-ink-muted">
               Dhaka, Bangladesh · BDT (৳) · Asia/Dhaka (+06:00)
             </p>
-            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-              <Link href="/how-we-built-it" className="hover:text-ink hover:underline">
-                {locale === "bn" ? "কিভাবে তৈরি করেছি" : "How We Built It"}
-              </Link>
-              <Link href="/developers" className="hover:text-ink hover:underline">
-                {locale === "bn" ? "ডেভেলপার ডক্স" : "Developers"}
-              </Link>
-            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-border/70 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <nav
+            aria-label={locale === "bn" ? "নীতি ও সহায়তা" : "Policies & support"}
+            className="flex flex-wrap gap-x-4 gap-y-1.5"
+          >
+            <Link href="/privacy" className="hover:text-ink hover:underline">
+              {t("policyPrivacy")}
+            </Link>
+            <Link href="/terms" className="hover:text-ink hover:underline">
+              {t("policyTerms")}
+            </Link>
+            <Link href="/returns" className="hover:text-ink hover:underline">
+              {t("policyReturns")}
+            </Link>
+            <Link href="/shipping" className="hover:text-ink hover:underline">
+              {t("policyShipping")}
+            </Link>
+            <Link href="/contact" className="hover:text-ink hover:underline">
+              {t("policyContact")}
+            </Link>
+          </nav>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px]">
+            <Link href="/how-we-built-it" className="hover:text-ink hover:underline">
+              {locale === "bn" ? "কিভাবে তৈরি করেছি" : "How We Built It"}
+            </Link>
+            <Link href="/developers" className="hover:text-ink hover:underline">
+              {locale === "bn" ? "ডেভেলপার ডক্স" : "Developers"}
+            </Link>
           </div>
         </div>
       </div>

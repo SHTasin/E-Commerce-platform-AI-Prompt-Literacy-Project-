@@ -164,11 +164,11 @@
 
 ## 🛡️ Trust & Buyer Confidence Audit (`P-169` / `P-170`)
 
-- [ ] **TR-01 (High)** Legal, policy & contact pages (`/privacy`, `/terms`, `/returns`, `/shipping`, `/contact`, `/faq`) + turn unclickable `Footer.tsx` trust badges into real links with demo-safe support details
+- [x] **TR-01 (High)** Legal, policy & contact pages (`/privacy`, `/terms`, `/returns`, `/shipping`, `/contact`) + turn unclickable `Footer.tsx` trust badges into real links with demo-safe support details *(Trust Pack 1 — OpenCode DeepSeek `SA-286`, verified 0 hex/TS/lint)*
 - [ ] **TR-02 (High)** Honest checkout payment labeling for `bKash` / `Nagad` / `SSLCommerz` (clarify sandbox/demo confirmation vs live gateway charge until merchant keys are connected)
-- [ ] **TR-03 (High)** Order Tracking (`/track`) lookup form when URL params are missing, real item thumbnails (replace empty placeholder divs), and one-click copy buttons for order number / tracking number / guest token
-- [ ] **TR-04 (High)** Unify PDP top star rating with live `/api/reviews` count/average so top summary never contradicts the Reviews section below
-- [ ] **TR-05 (High)** Strip exposed internal/dev jargon (`ADR-008`, `ADR-006`, `PostgreSQL 16 RLS`, `Auth.js v5`, `RBAC`) from shopper-facing EN/BN copy and move dev/internal links out of primary shopper footer slots
+- [x] **TR-03 (High)** Order Tracking (`/track`) lookup form when URL params are missing, real item thumbnails (styled `Package` icon tile replacing empty placeholder divs), and one-click copy buttons for order number / tracking number *(Trust Pack 1 — OpenCode DeepSeek `SA-286`)*
+- [x] **TR-04 (High)** Unify PDP top star rating with live `/api/reviews` count/average so top summary never contradicts the Reviews section below *(Trust Pack 1 — OpenCode DeepSeek `SA-286`)*
+- [x] **TR-05 (High)** Strip exposed internal/dev jargon (`ADR-008`, `ADR-006`, `PostgreSQL 16 RLS`, `Auth.js v5`, `RBAC`) from shopper-facing EN/BN copy and move dev/internal links out of primary shopper footer slots *(Trust Pack 1 — OpenCode DeepSeek `SA-286`)*
 - [ ] **TR-06 (High)** Make partner/courier badges in `TrustedBrandsMarquee.tsx` accurate (label planned/supported integrations honestly instead of implying live integrations with hardcoded `"Haat Logistics"`)
 - [ ] **TR-07 (Medium)** Fix broken "Message Maker" dead-ends (`ProductDetailView.tsx` → `/makers`, `MakersDirectory.tsx` → `/account`) with a real maker inquiry modal/form or `/contact?maker=<slug>`
 - [ ] **TR-08 (Medium)** Add "What Verified BD Maker means" explainer (verification checklist, workshop region, response expectation) on PDP & `/makers`

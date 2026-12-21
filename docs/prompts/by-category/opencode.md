@@ -6,36 +6,36 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 45
-- **Human prompts (`P-NNN`):** 17
-- **Delegated prompts (`SA-NNN`):** 28
-- **Entry IDs:** P-109 – P-135 (human) · SA-128 – SA-285 (delegated)
-- **Share of all prompts:** 45 / 457
-- **Generated:** 2026-12-21 11:40 (+06:00)
+- **Entries in this file:** 47
+- **Human prompts (`P-NNN`):** 18
+- **Delegated prompts (`SA-NNN`):** 29
+- **Entry IDs:** P-109 – P-172 (human) · SA-128 – SA-286 (delegated)
+- **Share of all prompts:** 47 / 460
+- **Generated:** 2026-12-21 11:47 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 45** — 17 human (`P-NNN`) + 28 delegated (`SA-NNN`)
+**Total entries: 47** — 18 human (`P-NNN`) + 29 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 17 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 28 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 18 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 29 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
 | `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 12 |
-| `opencode/deepseek-v4.1-flash-free` | 10 |
+| `opencode/deepseek-v4.1-flash-free` | 11 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
+| `deepseek-v4.1-flash-free` | 3 |
 | `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 2 |
-| `deepseek-v4.1-flash-free` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
 | `deepseek-v4.1-flash-1214-free` | 1 |
 | `deepseek/deepseek-v4.1-flash-1214-free` | 1 |
@@ -45,33 +45,33 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 45 |
+| `OpenCode` | 47 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode` | 17 |
+| `OpenCode` | 18 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode CLI (opencode v2.6.4)` | 12 |
+| `OpenCode CLI (opencode v2.6.4)` | 13 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 44 |
-| `High` | 1 |
+| `Default` | 45 |
+| `High` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 22 |
-| `logged (human prompt)` | 17 |
+| `completed (exit 0)` | 23 |
+| `logged (human prompt)` | 18 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 | `completed (exit 1)` | 2 |
 
-## Human Prompts (`P-NNN`) — 17
+## Human Prompts (`P-NNN`) — 18
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -567,7 +567,49 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Implemented P4-08 AI Dor-Dam: pure floor-clamped deterministic 3-round bilingual engine in [dor-dam.ts](../../app/src/lib/dor-dam.ts), 15 unit tests in [dor-dam.test.ts](../../app/src/lib/__tests__/dor-dam.test.ts), and POST [route.ts](../../app/src/app/api/bargain/route.ts) with same-origin guard, `bargain:ip` 20/60s rate limit, rawDb active/approved pricing, SKIP_ENV_VALIDATION-only demo fallback, and `Cache-Control: no-store`. `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and dor-dam tests pass; full `pnpm test:run` had one pre-existing timing flake in `search-normalize.test.ts` (236 passed, 1 failed, 8 skipped).
 
-## Delegated Prompts (`SA-NNN`) — 28
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-172`)
+
+### P-172 · 2026-12-21 11:43 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `High` · Session `ses_d68df6926ffek2ijnaorLLFrOv`
+
+**Prompt (verbatim):**
+
+> Implement Trust Pack 1 (TR-01, TR-03, TR-04, TR-05) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Keep diffs clean, minimal, and follow existing repo conventions:
+>
+> 1. TR-05 (Clean shopper copy in app/messages/en.json and app/messages/bn.json):
+>    - Remove internal dev jargon from shopper-facing strings:
+>      * account.subtitle: replace Auth.js v5 / PostgreSQL 16 Row-Level Security / ADR-008 with friendly buyer copy about managing your Haat account and saved delivery addresses securely.
+>      * account.rolePanelBody & account.demoSwitchHint: remove RBAC jargon where shown to shoppers; keep simple role descriptions.
+>      * concierge.approveNote: remove '(ADR-006)' and 'Human-in-the-loop' — say simply that you approve before anything is added to your bag.
+>    - Keep all existing JSON keys intact.
+>
+> 2. TR-01 (Legal, policy & contact pages + Footer links):
+>    - Create clean bilingual server pages under app/src/app/[locale]/ (optionally reusing one small shared PolicyShell component in app/src/components/):
+>      * privacy/page.tsx (Privacy Policy — honest demo/local-ready data handling summary, no fake legal entity numbers)
+>      * terms/page.tsx (Terms & Conditions — orders, COD inspection, cancellations, seller responsibilities)
+>      * returns/page.tsx (7-Day Return & Refund Policy — damaged/wrong items, how to request, Open-Box COD inspection)
+>      * shipping/page.tsx (Shipping & Delivery Policy — 64 districts, BDT estimates, free shipping over ৳2,500 per seller)
+>      * contact/page.tsx (Support & Contact — Dhaka hours 9am-9pm, support@haat.demo placeholder clearly noted as demo, quick links to /track and policies)
+>    - Wrap each page with SiteHeader and Footer using safeLocale ('en' | 'bn'), matching the existing glassmorphic/token styling (haat-glass, bg-bg, bg-surface, text-ink, text-ink-muted, border-border, text-primary).
+>    - Update app/src/components/Footer.tsx so the trust badges (Customer Support, Easy Returns, Open-Box COD, bKash/Nagad/Cards, Secure Payments & Buyer Privacy) link to /contact, /returns, /shipping, /privacy, and add a clean Policy links row (Privacy, Terms, Returns, Shipping, Contact) while keeping /how-we-built-it and /developers subtly tucked in the bottom line.
+>
+> 3. TR-03 (Order Tracking /track UX):
+>    - In app/src/app/[locale]/track/page.tsx and app/src/app/[locale]/track/client.tsx:
+>      * When orderData is null and no order+token params were provided, show a clean Order Lookup Form (order number + tracking token inputs that navigate to /${locale}/track?order=...&token=...) instead of immediately showing 'Order Not Found'. Keep 'Order Not Found' only when params were actually supplied and no matching order exists.
+>      * Add small one-click Copy buttons (with 'Copied!' feedback) for the Order Number and each Shipment Tracking Number.
+>      * Replace the empty placeholder thumbnail div in order items with a clean styled icon tile (lucide Package icon) so it never looks broken/unloaded.
+>
+> 4. TR-04 (PDP rating consistency):
+>    - In app/src/components/ProductDetailView.tsx, unify the top star rating summary with the live /api/reviews state once loaded:
+>      * While reviewsLoading is true, show a subtle loading text instead of conflicting static numbers.
+>      * Once loaded, if totalCount > 0 show live averageRating and totalCount; if totalCount === 0 show a friendly 'No buyer reviews yet' link jumping to #pdp-reviews-heading (never show a static 4.8 (24) above a '0 reviews' section).
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Outcome:** Implemented Trust Pack 1: cleaned EN/BN shopper copy (TR-05), added bilingual privacy/terms/returns/shipping/contact pages with PolicyShell + Footer trust/policy links (TR-01), upgraded /track lookup form, copy buttons, and Package icon tiles (TR-03), and unified PDP rating summary with live reviews state (TR-04). `pnpm check:no-hex && pnpm typecheck && pnpm lint` all pass (0 errors).
+
+## Delegated Prompts (`SA-NNN`) — 29
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -1309,3 +1351,45 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 
 **Dispatch Status:** `completed (exit 1)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-286`)
+
+### SA-286 · 2026-12-21 11:47 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (trust-pack-1-oc) · Target: `worktree:trust-pack-1-oc`
+
+**Delegated Prompt (verbatim):**
+
+> Implement Trust Pack 1 (TR-01, TR-03, TR-04, TR-05) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Keep diffs clean, minimal, and follow existing repo conventions:
+>
+> 1. TR-05 (Clean shopper copy in app/messages/en.json and app/messages/bn.json):
+>    - Remove internal dev jargon from shopper-facing strings:
+>      * account.subtitle: replace Auth.js v5 / PostgreSQL 16 Row-Level Security / ADR-008 with friendly buyer copy about managing your Haat account and saved delivery addresses securely.
+>      * account.rolePanelBody & account.demoSwitchHint: remove RBAC jargon where shown to shoppers; keep simple role descriptions.
+>      * concierge.approveNote: remove '(ADR-006)' and 'Human-in-the-loop' — say simply that you approve before anything is added to your bag.
+>    - Keep all existing JSON keys intact.
+>
+> 2. TR-01 (Legal, policy & contact pages + Footer links):
+>    - Create clean bilingual server pages under app/src/app/[locale]/ (optionally reusing one small shared PolicyShell component in app/src/components/):
+>      * privacy/page.tsx (Privacy Policy — honest demo/local-ready data handling summary, no fake legal entity numbers)
+>      * terms/page.tsx (Terms & Conditions — orders, COD inspection, cancellations, seller responsibilities)
+>      * returns/page.tsx (7-Day Return & Refund Policy — damaged/wrong items, how to request, Open-Box COD inspection)
+>      * shipping/page.tsx (Shipping & Delivery Policy — 64 districts, BDT estimates, free shipping over ৳2,500 per seller)
+>      * contact/page.tsx (Support & Contact — Dhaka hours 9am-9pm, support@haat.demo placeholder clearly noted as demo, quick links to /track and policies)
+>    - Wrap each page with SiteHeader and Footer using safeLocale ('en' | 'bn'), matching the existing glassmorphic/token styling (haat-glass, bg-bg, bg-surface, text-ink, text-ink-muted, border-border, text-primary).
+>    - Update app/src/components/Footer.tsx so the trust badges (Customer Support, Easy Returns, Open-Box COD, bKash/Nagad/Cards, Secure Payments & Buyer Privacy) link to /contact, /returns, /shipping, /privacy, and add a clean Policy links row (Privacy, Terms, Returns, Shipping, Contact) while keeping /how-we-built-it and /developers subtly tucked in the bottom line.
+>
+> 3. TR-03 (Order Tracking /track UX):
+>    - In app/src/app/[locale]/track/page.tsx and app/src/app/[locale]/track/client.tsx:
+>      * When orderData is null and no order+token params were provided, show a clean Order Lookup Form (order number + tracking token inputs that navigate to /${locale}/track?order=...&token=...) instead of immediately showing 'Order Not Found'. Keep 'Order Not Found' only when params were actually supplied and no matching order exists.
+>      * Add small one-click Copy buttons (with 'Copied!' feedback) for the Order Number and each Shipment Tracking Number.
+>      * Replace the empty placeholder thumbnail div in order items with a clean styled icon tile (lucide Package icon) so it never looks broken/unloaded.
+>
+> 4. TR-04 (PDP rating consistency):
+>    - In app/src/components/ProductDetailView.tsx, unify the top star rating summary with the live /api/reviews state once loaded:
+>      * While reviewsLoading is true, show a subtle loading text instead of conflicting static numbers.
+>      * Once loaded, if totalCount > 0 show live averageRating and totalCount; if totalCount === 0 show a friendly 'No buyer reviews yet' link jumping to #pdp-reviews-heading (never show a static 4.8 (24) above a '0 reviews' section).
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Dispatch Status:** `completed (exit 0)`

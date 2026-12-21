@@ -34,8 +34,10 @@ export default async function TrackPage({
     <>
       <SiteHeader locale={safeLocale} userRole={role} active="track" />
       <TrackView
+        key={`${orderNumber ?? ""}:${guestToken ?? ""}`}
         locale={safeLocale}
         orderData={orderData}
+        orderNumber={orderNumber ?? ""}
         guestToken={guestToken ?? ""}
       />
       <Footer locale={safeLocale} />

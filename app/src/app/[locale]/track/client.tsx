@@ -3,7 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { CheckCircle2, Clock, Package, RotateCcw, Truck, XCircle } from "lucide-react";
+import {
+  Check,
+  CheckCircle2,
+  Clock,
+  Copy,
+  Package,
+  RotateCcw,
+  Search,
+  Truck,
+  XCircle,
+} from "lucide-react";
 import { formatPaisaToBdt } from "@/lib/format";
 import type { OrderData } from "@/modules/orders/queries";
 
@@ -44,19 +54,67 @@ const CANCELLABLE_ORDER_STATUSES = new Set([
   "processing",
 ]);
 
+function CopyButton({ value, locale }: { value: string; locale: "en" | "bn" }) {
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard is unavailable in some insecure contexts; fail quietly.
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => void handleCopy()}
+      aria-label={
+        copied
+          ? locale === "bn"
+            ? "কপি হয়েছে"
+            : "Copied!"
+          : locale === "bn"
+            ? "কপি করুন"
+            : "Copy"
+      }
+      className="haat-press inline-flex min-h-[32px] items-center gap-1 rounded-full border border-border bg-surface px-2.5 text-[11px] font-medium text-ink-muted transition-colors hover:border-primary hover:text-ink"
+    >
+      {copied ? (
+        <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+      ) : (
+        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+      )}
+      {copied
+        ? locale === "bn"
+          ? "কপি হয়েছে!"
+          : "Copied!"
+        : locale === "bn"
+          ? "কপি"
+          : "Copy"}
+    </button>
+  );
+}
+
 export function TrackView({
   locale,
   orderData,
+  orderNumber = "",
   guestToken = "",
 }: {
   locale: "en" | "bn";
   orderData: OrderData | null;
+  orderNumber?: string;
   guestToken?: string;
 }) {
   const router = useRouter();
   const [cancelling, setCancelling] = useState(false);
   const [cancelError, setCancelError] = useState<string | null>(null);
   const [cancelledNow, setCancelledNow] = useState(false);
+  const [lookupOrder, setLookupOrder] = useState(orderNumber);
+  const [lookupToken, setLookupToken] = useState(guestToken);
 
   const canCancel = Boolean(
     orderData &&
@@ -108,6 +166,86 @@ export function TrackView({
   const tTrack = useTranslations("track");
   const tCatalog = useTranslations("catalog");
 
+  function handleLookupSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const order = lookupOrder.trim();
+    const token = lookupToken.trim();
+    if (!order || !token) return;
+    router.push(
+      `/${locale}/track?order=${encodeURIComponent(order)}&token=${encodeURIComponent(token)}`
+    );
+  }
+
+  const hasLookupParams = Boolean(orderNumber.trim() || guestToken.trim());
+
+  const lookupForm = (
+    <section className="haat-glass rounded-2xl border p-6 sm:p-8">
+      <div className="flex items-start gap-3">
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-warm text-primary">
+          <Search className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <div>
+          <h2 className="font-display text-xl font-medium text-ink">
+            {locale === "bn" ? "আপনার অর্ডার খুঁজুন" : "Find your order"}
+          </h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            {locale === "bn"
+              ? "অর্ডার নিশ্চিতকরণে থাকা অর্ডার নম্বর ও ব্যক্তিগত ট্র্যাকিং টোকেন লিখুন।"
+              : "Enter the order number and private tracking token from your order confirmation."}
+          </p>
+        </div>
+      </div>
+
+      <form onSubmit={handleLookupSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="track-order-number"
+            className="block text-xs font-medium text-ink"
+          >
+            {locale === "bn" ? "অর্ডার নম্বর" : "Order number"}
+          </label>
+          <input
+            id="track-order-number"
+            type="text"
+            required
+            value={lookupOrder}
+            onChange={(e) => setLookupOrder(e.target.value)}
+            placeholder="HAAT-..."
+            autoComplete="off"
+            className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="track-token"
+            className="block text-xs font-medium text-ink"
+          >
+            {locale === "bn" ? "ট্র্যাকিং টোকেন" : "Tracking token"}
+          </label>
+          <input
+            id="track-token"
+            type="text"
+            required
+            value={lookupToken}
+            onChange={(e) => setLookupToken(e.target.value)}
+            placeholder="••••••••"
+            autoComplete="off"
+            className="haat-field mt-1 min-h-[44px] w-full rounded-md border border-border bg-bg px-3 text-sm text-ink"
+          />
+        </div>
+        <div className="sm:col-span-2">
+          <button
+            type="submit"
+            className="haat-press inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-primary px-5 text-sm font-medium text-primary-fg hover:bg-primary-hover sm:w-auto"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+            {locale === "bn" ? "অর্ডার খুঁজুন" : "Track Order"}
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+
   if (!orderData) {
     return (
       <div className="min-h-screen bg-bg text-ink pb-16">
@@ -119,18 +257,21 @@ export function TrackView({
           </div>
         </header>
 
-        <main className="mx-auto max-w-3xl px-4 py-12">
-          <div className="haat-glass rounded-2xl border p-12 text-center">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-surface-warm text-ink-muted">
-              <XCircle className="h-8 w-8" />
+        <main className="mx-auto max-w-3xl space-y-6 px-4 py-12">
+          {hasLookupParams && (
+            <div className="haat-glass rounded-2xl border p-8 text-center sm:p-12">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-surface-warm text-ink-muted">
+                <XCircle className="h-8 w-8" />
+              </div>
+              <h2 className="font-display text-2xl font-medium text-ink">
+                {tTrack("orderNotFound")}
+              </h2>
+              <p className="mt-2 text-ink-muted">
+                {tTrack("orderNotFoundBody")}
+              </p>
             </div>
-            <h2 className="font-display text-2xl font-medium text-ink">
-              {tTrack("orderNotFound")}
-            </h2>
-            <p className="mt-2 text-ink-muted">
-              {tTrack("orderNotFoundBody")}
-            </p>
-          </div>
+          )}
+          {lookupForm}
         </main>
       </div>
     );
@@ -160,7 +301,10 @@ export function TrackView({
           <h1 className="font-display text-xl font-medium text-ink">
             {tTrack("title")}
           </h1>
-          <p className="text-sm text-ink-muted">#{orderData.number}</p>
+          <div className="flex items-center gap-2">
+            <p className="text-sm text-ink-muted">#{orderData.number}</p>
+            <CopyButton value={orderData.number} locale={locale} />
+          </div>
         </div>
       </header>
 
@@ -258,8 +402,8 @@ export function TrackView({
             <div className="mt-4 space-y-4">
               {orderData.items.map((item) => (
                 <div key={item.sku} className="flex gap-4">
-                  <div className="relative h-16 w-12 overflow-hidden rounded bg-surface-warm">
-                    {/* Image would be loaded here */}
+                  <div className="flex h-16 w-12 shrink-0 items-center justify-center overflow-hidden rounded border border-border bg-surface-warm text-ink-muted">
+                    <Package className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="flex-1">
                     <p className="font-medium text-ink line-clamp-1">
@@ -351,9 +495,12 @@ export function TrackView({
                   </div>
                   <div>
                     <p className="text-ink-muted">{tTrack("trackingNumber")}</p>
-                    <p className="font-medium text-ink font-mono">
-                      {sh.trackingNumber}
-                    </p>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                      <p className="font-medium text-ink font-mono">
+                        {sh.trackingNumber}
+                      </p>
+                      <CopyButton value={sh.trackingNumber} locale={locale} />
+                    </div>
                   </div>
                   <div>
                     <p className="text-ink-muted">{tTrack("currentLocation")}</p>

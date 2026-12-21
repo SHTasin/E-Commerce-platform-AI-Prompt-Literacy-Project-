@@ -192,6 +192,8 @@
     "reviewsSummary": "{average} average · {count} reviews",
     "reviewsEmpty": "No reviews yet. Be the first to share your experience.",
     "reviewsLoading": "Loading reviews...",
+    "reviewsNoneYet": "No buyer reviews yet",
+    "reviewsUnavailable": "Reviews unavailable right now",
     "reviewVerified": "Verified purchase",
     "reviewFormTitle": "Write a review",
     "reviewRatingLabel": "Your rating",
@@ -219,7 +221,7 @@
     "chip2": "Dhaka summer breathable panjabi",
     "chip3": "Tangail saree Sylhet e delivery koto din?",
     "approveTitle": "Proposed Bag Addition",
-    "approveNote": "Human-in-the-loop (ADR-006): Approve before adding to your bag.",
+    "approveNote": "You approve before anything is added to your bag.",
     "approveBtn": "Approve & Add to Bag",
     "approvedBtn": "Added to Your Bag"
   },
@@ -241,7 +243,7 @@
   },
   "account": {
     "title": "Account & Bangladesh Address Book",
-    "subtitle": "Portable Auth.js v5 session + PostgreSQL 16 Row-Level Security (ADR-008)",
+    "subtitle": "Manage your Haat account, orders, and saved delivery addresses securely.",
     "signInTitle": "Sign in to Haat",
     "registerTitle": "Create a Haat account",
     "email": "Email address",
@@ -262,12 +264,12 @@
     "demoAdmin": "Admin (Dhaka Ops)",
     "sellerPanelLink": "Open Manual Product Panel",
     "sellerPanelBody": "Insert a new bilingual product into PostgreSQL and publish it live on the storefront.",
-    "demoSwitchHint": "Six seeded personas map to the six RBAC roles. Switch in one click or jump straight to that role's panel.",
+    "demoSwitchHint": "Switch between demo profiles in one click, or jump straight to that role's workspace.",
     "activePersona": "Active",
     "switchPersona": "Switch",
     "openPanel": "Open panel",
     "rolePanelLink": "Open your role panel",
-    "rolePanelBody": "Your workspace is scoped to your assigned RBAC role and enforced by PostgreSQL Row-Level Security."
+    "rolePanelBody": "Your workspace gives you the tools and orders for your role."
   },
   "sellerPanel": {
     "badge": "Seller Studio",
@@ -360,7 +362,12 @@
     "privacy": "Secure Payments & Buyer Privacy",
     "supportNote": "Need help with an order? Our Dhaka support team is here every day from 9am to 9pm for delivery, returns, and product questions.",
     "shopAll": "Shop all pieces",
-    "becomeSeller": "Become a seller"
+    "becomeSeller": "Become a seller",
+    "policyPrivacy": "Privacy",
+    "policyTerms": "Terms",
+    "policyReturns": "Returns",
+    "policyShipping": "Shipping",
+    "policyContact": "Contact"
   },
   "errors": {
     "notFoundTitle": "This stall has packed up for the evening",
