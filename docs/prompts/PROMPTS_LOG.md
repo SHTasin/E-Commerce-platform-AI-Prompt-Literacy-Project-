@@ -2134,3 +2134,13 @@
 > Implement Trust Pack 3 (TR-07, TR-09, TR-10) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Follow repo conventions carefully (Zod validation, import 'server-only' where appropriate, asUser() RLS for authenticated DB reads): 1. TR-10 Contact form client component app/src/components/ContactInquiryForm.tsx bilingual EN/BN, query params via props from contact/page.tsx, topics order_support/return_request/maker_question/general, fields name/email/topic/optional orderNumber/optional maker-product read-only badge/message, client validation + honest demo-mode confirmation banner (no fake email sent), summary with links to /track and /returns. 2. TR-07 fix Message Maker dead-ends in ProductDetailView.tsx and MakersDirectory.tsx to link to /contact?... 3. TR-09 GET /api/account/orders with auth() + asUser() RLS, up to 20 recent orders; AccountPortal.tsx My Orders card with empty state and Request Return link; ensure /track allows authenticated owners to view their own order.
 
 **Outcome:** (P-176) Implemented TR-10 (`ContactInquiryForm.tsx` + contact page query-param wiring), TR-07 (ProductDetailView/MakersDirectory Message Maker links to `/contact?...`), and TR-09 (`GET /api/account/orders` via auth()+asUser() RLS, My Orders card in AccountPortal, track page owner lookup). `pnpm check:no-hex && pnpm typecheck && pnpm lint` pass (1 pre-existing warning).
+
+---
+
+### P-177 · 2026-12-21 12:08 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> logins are not working with the demo account credentials
+
+**Outcome:** Found root cause: AUTH_URL was unset inside Docker Compose with HOSTNAME=0.0.0.0, causing Auth.js v5 to redirect to http://0.0.0.0:3000 instead of http://localhost:3005 (blocked by CSP connect-src 'self'). Fixed docker-compose.yml and docker-compose.ghcr.yml to set AUTH_URL=http://localhost:${PORT:-3000}, NEXT_PUBLIC_APP_URL, and AUTH_TRUST_HOST=true; recreated app container and verified ayesha@haat.demo and admin@haat.demo return 302 to http://localhost:3005 with valid session cookie.

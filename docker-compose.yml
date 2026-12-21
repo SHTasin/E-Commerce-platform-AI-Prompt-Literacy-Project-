@@ -37,7 +37,9 @@ services:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: 0.0.0.0
-      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:${PORT:-3000}}
+      AUTH_URL: ${AUTH_URL:-http://localhost:${PORT:-3000}}
+      AUTH_TRUST_HOST: "true"
       DATABASE_URL: postgresql://${POSTGRES_USER:-haat}:${POSTGRES_PASSWORD:-haat_local_dev}@postgres:5432/${POSTGRES_DB:-haat}
       HAAT_DEMO_MODE: ${HAAT_DEMO_MODE:-isolated}
       HAAT_ALLOW_LOCAL_DEMO: ${HAAT_ALLOW_LOCAL_DEMO:-true}
