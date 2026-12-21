@@ -2153,7 +2153,7 @@
 
 > there should be one order list that what i have order. there should be also a statement of previous purchases
 
-**Outcome:** PENDING: enriching /api/account/orders and building Order List + printable/CSV Purchase Statement via OpenCode DeepSeek, then rebuilding Docker app
+**Outcome:** Built and pushed unified Order List & Statement of Previous Purchases (dc91b6b via OpenCode DeepSeek SA-289): enriched GET /api/account/orders with PII-free parsed items + financial summary KPIs, added AccountOrdersStatement.tsx (KPIs, status filters, printable PDF + CSV export with formula-injection guard, expandable line items, Track & Request Return links), updated AccountPortal.tsx and PortalAccountMenu.tsx. Docker rebuild timed out reaching registry-1.docker.io; left command for user to rebuild once network reaches Docker Hub.
 
 ---
 
