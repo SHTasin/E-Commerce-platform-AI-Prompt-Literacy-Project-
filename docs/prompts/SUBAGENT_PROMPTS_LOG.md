@@ -6675,3 +6675,39 @@
 > Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-289 · 2026-12-21 12:18 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (orders-statement-oc) · Target: `worktree:orders-statement-oc`
+
+**Delegated Prompt (verbatim):**
+
+> Implement a unified Order List and Statement of Previous Purchases for signed-in buyers in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/):
+>
+> 1. Enrich GET /api/account/orders (app/src/app/api/account/orders/route.ts):
+>    - Keep auth() guard (401 JSON if unauthenticated) and asUser({ userId, role }, ...) RLS scoping.
+>    - Raise limit to 50 recent orders.
+>    - Select id, number, status, subtotalPaisa, shippingPaisa, discountPaisa, taxPaisa, totalPaisa, currency, createdAt, and addressSnapshot.
+>    - Safely parse addressSnapshot.itemsJson (if string) into a clean typed items array ({ sku, productTitleEn, productTitleBn, variantLabelEn, variantLabelBn, quantity, unitPricePaisa }) — do NOT return raw addressSnapshot or phone/street details from the list endpoint.
+>    - Return { orders, summary: { totalOrders, deliveredCount, activeCount, cancelledOrRefundedCount, totalSpentPaisa, deliveredSpentPaisa, totalShippingPaisa, totalDiscountPaisa } } where totalSpentPaisa excludes cancelled and refunded orders.
+>
+> 2. Create app/src/components/AccountOrdersStatement.tsx ('use client', bilingual EN/BN, token-only styling):
+>    - Fetches GET /api/account/orders on mount (handles loading, error, empty state with link to /shop).
+>    - Has id='orders' anchor.
+>    - Section A — Statement of Previous Purchases:
+>      * 4 clean KPI cards: Total Orders, Total Spent (BDT, excl. cancelled/refunded), Delivered, Cancelled/Refunded.
+>      * Filter pills: All | Active | Delivered | Cancelled/Refunded.
+>      * Action buttons: 'Print / Save PDF' (window.print()) and 'Download CSV' (safe client-side CSV export — neutralize formula injection by prefixing values starting with =, +, -, @, tab, or CR with a single quote).
+>      * Clean statement table (responsive overflow-x-auto): Date, Order #, Items Count, Subtotal, Shipping, Discount, Total, Status.
+>    - Section B — My Orders List:
+>      * Single unified list of the buyer's filtered orders with status badge, order number, date, total BDT, expandable/toggleable item details (title EN/BN, variant, SKU, qty × unit price), 'Track Order' link (/track?order=...), and 'Request Return' link (/contact?topic=return&order=...) for delivered orders.
+>    - Use formatPaisaToBdt from '@/lib/format' and existing token classes (haat-glass, bg-bg, bg-surface, bg-surface-warm, text-ink, text-ink-muted, border-border, text-primary, text-success, text-danger, tabular-price).
+>
+> 3. Wire into app/src/components/AccountPortal.tsx:
+>    - Replace the existing simpler 'My Orders' card inside AccountPortal.tsx with <AccountOrdersStatement locale={locale} userName={user.name ?? ''} userEmail={user.email ?? ''} />. Keep all existing auth/address book logic untouched.
+>
+> 4. Inspect app/src/components/PortalAccountMenu.tsx and, when userRole === 'customer' (or any signed-in user), include a subtle 'My Orders & Statement' link pointing to /account#orders if appropriate.
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Dispatch Status:** `completed (exit 0)`

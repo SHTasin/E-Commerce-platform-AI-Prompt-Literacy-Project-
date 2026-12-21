@@ -4,35 +4,35 @@
 
 This folder splits every recorded prompt — human main-harness prompts (`P-NNN`) and delegated sub-agent / CLI worker prompts (`SA-NNN`) — into one Markdown file per harness category, with clear Human and Delegated sections and counts. Every entry keeps its original header fields and verbatim prompt text.
 
-- **Total prompts:** 469 (180 human `P-NNN` + 289 delegated `SA-NNN`)
-- **Human prompt IDs:** P-001 – P-179 · **Delegated prompt IDs:** SA-001 – SA-288
-- **Generated:** 2026-12-21 12:15 (+06:00)
+- **Total prompts:** 470 (180 human `P-NNN` + 290 delegated `SA-NNN`)
+- **Human prompt IDs:** P-001 – P-179 · **Delegated prompt IDs:** SA-001 – SA-289
+- **Generated:** 2026-12-21 12:18 (+06:00)
 - **Source logs (never modified here):** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Live counts per category
 
 | Category | Harness tag | File | Human | Delegated | Total | Entry IDs | Models |
 |---|---|---|---:|---:|---:|---|---|
-| OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 21 | 31 | 52 | P-109 – P-179 (P) · SA-128 – SA-288 (SA) | `opencode/deepseek-v4.1-flash-free`, `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `mimo-v2.6-flash-free`, `deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `DeepSeek V4.1 Flash 1214 Free (Bifrost)`, `DeepSeek V4.1 Flash 1214 Free`, `deepseek-v4.1-flash-1214-free`, `deepseek/deepseek-v4.1-flash-1214-free`, `opencode/hy4-flash-free` |
+| OpenCode | `OpenCode` | [`opencode.md`](./opencode.md) | 21 | 32 | 53 | P-109 – P-179 (P) · SA-128 – SA-289 (SA) | `opencode/deepseek-v4.1-flash-free`, `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `mimo-v2.6-flash-free`, `deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free`, `DeepSeek V4.1 Flash 1214 Free (Bifrost)`, `DeepSeek V4.1 Flash 1214 Free`, `deepseek-v4.1-flash-1214-free`, `deepseek/deepseek-v4.1-flash-1214-free`, `opencode/hy4-flash-free` |
 | Qwen Colab (Tier-0) | `Qwen` | [`qwen-colab.md`](./qwen-colab.md) | 0 | 12 | 12 | — (P) · SA-100 – SA-229 (SA) | `colab/qwen3.5-35b-a3b-int4` |
 | Cline (Tier-0B) | `Cline` | [`cline.md`](./cline.md) | 0 | 2 | 2 | — (P) · SA-182 – SA-202 (SA) | `cline-default-free` |
 | Antigravity (human + sub-agents) | `Antigravity` | [`antigravity.md`](./antigravity.md) | 159 | 244 | 403 | P-001 – P-178 (P) · SA-001 – SA-283 (SA) | `Gemini 4 Flash / Hydrogen Tiered High`, `Gemini 4 Flash / Hydrogen Tiered High + Nano Banana`, `Gemini 4 Pro / Hydrogen Tiered XHigh`, `Gemini 4 Hydrogen (Medium)`, `gemini-helium`, `gemini-4-neon-xhigh`, `Gemini Helium`, `gemini-neon`, `gemini-4-hydrogen-medium`, `gemini-helium-tiered-xhigh`, `claude-opus-5-5-high`, `Gemini Helium (Medium)`, `gemini-3.5-flash-lite`, `Gemini 4 Neon (High)`, `Gemini 4 Neon (Medium)`, `gemini-4-neon-medium` |
-| **Total** | — | — | **180** | **289** | **469** | P-001 – P-179 (P) · SA-001 – SA-288 (SA) | — |
+| **Total** | — | — | **180** | **290** | **470** | P-001 – P-179 (P) · SA-001 – SA-289 (SA) | — |
 
 ## Category breakdown
 
-### OpenCode — `opencode.md` (52 total: 21 human + 31 delegated)
+### OpenCode — `opencode.md` (53 total: 21 human + 32 delegated)
 
 All prompts for the OpenCode harness — human main-harness prompts (`P-NNN`) and delegated worker prompts (`SA-NNN`, `opencode/deepseek-v4.1-flash-free`, Tier-0A). See [`opencode.md`](./opencode.md).
 
 | Source | Entries | Entry IDs |
 |---|---:|---|
 | Human prompts (`P-NNN`) | 21 | P-109, P-110, P-111, P-114, P-117, P-120, P-121, P-123, … (+13 more) |
-| Delegated prompts (`SA-NNN`) | 31 | SA-128, SA-129, SA-130, SA-131, SA-132, SA-173, SA-174, SA-179, … (+23 more) |
+| Delegated prompts (`SA-NNN`) | 32 | SA-128, SA-129, SA-130, SA-131, SA-132, SA-173, SA-174, SA-179, … (+24 more) |
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 14 |
+| `opencode/deepseek-v4.1-flash-free` | 15 |
 | `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 12 |
 | `mimo-v2.6-flash-free` | 6 |
 | `deepseek-v4.1-flash-free` | 5 |
