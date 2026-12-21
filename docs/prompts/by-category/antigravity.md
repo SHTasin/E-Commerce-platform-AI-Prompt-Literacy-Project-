@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 396
-- **Human prompts (`P-NNN`):** 152
+- **Entries in this file:** 397
+- **Human prompts (`P-NNN`):** 153
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-168 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 396 / 454
-- **Generated:** 2026-12-21 11:26 (+06:00)
+- **Entry IDs:** P-001 – P-169 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 397 / 455
+- **Generated:** 2026-12-21 11:32 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 396** — 152 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 397** — 153 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 152 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 153 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -43,13 +43,14 @@
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
+| `Gemini Helium (Medium)` | 1 |
 | `gemini-4-neon-medium` | 1 |
 
 ### Counts by harness tag
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 396 |
+| `Antigravity` | 397 |
 
 ### Counts by role (delegated prompts)
 
@@ -173,7 +174,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 58 |
+| `antigravity` | 59 |
 
 ### Counts by effort
 
@@ -182,7 +183,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 58 |
+| `medium` | 59 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -190,7 +191,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 152 |
+| `logged (human prompt)` | 153 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -313,7 +314,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 152
+## Human Prompts (`P-NNN`) — 153
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2144,7 +2145,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > int the downloads folder there all the videos... add them and put them to the project file
 
-**Outcome:** PENDING — inspecting ~/Downloads videos, cropping 9:16 maker clips to 4:5, transcoding WebM with audio, and rebuilding Docker.
+**Outcome:** Transcoded all 5 Google Flow 1080p videos from `~/Downloads` into web-optimized MP4 (H.264 + AAC) + WebM (VP9 + Opus) + WebP posters under `app/public/assets/videos/` (cropping the 3 maker videos from 9:16 to 4:5), confirmed `audio=aac` on all 5 MP4s, updated Docker on `PORT=3005`, and verified HTTP 200 on all live video URLs.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-169`)
+
+### P-169 · 2026-12-21 11:32 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> do research on my website and find where the users is not finding it trust worthy... list them and then build them after talking with me
+
+**Outcome:** PENDING: auditing storefront pages and components for trust gaps
 
 ## Delegated Prompts (`SA-NNN`) — 244
 
