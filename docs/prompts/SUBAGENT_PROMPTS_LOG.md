@@ -6607,3 +6607,71 @@
 > Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-287 · 2026-12-21 12:05 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (trust-pack-2-oc) · Target: `worktree:trust-pack-2-oc`
+
+**Delegated Prompt (verbatim):**
+
+> Implement Trust Pack 2 (TR-02, TR-06, TR-08, TR-11) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Keep diffs clean, minimal, and follow repo conventions:
+>
+> 1. TR-02 (Honest checkout payment labeling in app/messages/en.json, app/messages/bn.json, and app/src/app/[locale]/checkout/client.tsx):
+>    - Keep COD, bKash, and SSLCommerz options selectable, but make copy 100% honest for demo/sandbox mode:
+>      * Clarify that bKash & SSLCommerz place the order as pending confirmation (no live card or wallet charge is collected yet in this demo environment).
+>      * Show a subtle inline 'Demo / Sandbox — no real charge' badge/note next to bKash & SSLCommerz options and update checkout.secureCheckout to accurate wording (no misleading claim that a live encrypted card payment was charged).
+>    - Keep existing JSON keys intact.
+>
+> 2. TR-06 (Accurate partner/courier badges in app/src/components/TrustedBrandsMarquee.tsx):
+>    - Update section heading and subtitle so it honestly presents Bangladesh's ecosystem of artisan guilds, courier partners, and payment methods (clearly noting 'Supported / Demo-Ready Ecosystem' instead of implying live merchant/API contracts for every partner).
+>    - Keep the existing marquee animation, layout, and tokens.
+>
+> 3. TR-08 (Verified BD Maker explainer on app/src/components/MakersDirectory.tsx and app/src/components/ProductDetailView.tsx):
+>    - Add a clean, compact 'What Verified BD Maker means' card/details block on /makers (explaining workshop & craft-origin check, authentic handloom/artisan listing review, transparent BDT pricing, and Open-Box COD eligibility — without inventing fake trade license numbers).
+>    - Add a concise info line/tooltip or compact inline note beneath the maker/verified area in ProductDetailView.tsx linking to /makers#verified-standard.
+>
+> 4. TR-11 (Checkout reassurance card in app/src/app/[locale]/checkout/client.tsx):
+>    - In the Order Summary sidebar:
+>      * Add an 'Edit Bag' button/link that calls setBagOpen(true) from useBag() (or links to //shop when empty).
+>      * Show the estimated delivery window (using estimateBdShippingPaisa when division/district are chosen, or '2-5 working days nationwide' default).
+>      * Add a compact Open-Box COD & Buyer Protection card (1. Inspect before paying, 2. 7-day easy returns for damaged/wrong items linking to /returns, 3. Save your tracking token after placing a guest order — you can look it up anytime on /track).
+>    - On the Order Success screen:
+>      * Add a one-click Copy button (with 'Copied!' feedback) for the Order Number and Guest Tracking Token, plus a clear reminder to save both.
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-288 · 2026-12-21 12:07 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (trust-pack-3-oc) · Target: `worktree:trust-pack-3-oc`
+
+**Delegated Prompt (verbatim):**
+
+> Implement Trust Pack 3 (TR-07, TR-09, TR-10) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Follow repo conventions carefully (Zod validation, import 'server-only' where appropriate, asUser() RLS for authenticated DB reads):
+>
+> 1. TR-10 (Contact / Support / Maker Inquiry / Return-Request form on /contact):
+>    - Create a client component app/src/components/ContactInquiryForm.tsx (bilingual EN/BN, token-only styling).
+>    - Read optional query params (maker, product, topic, order) via props passed from app/src/app/[locale]/contact/page.tsx (searchParams Promise).
+>    - Support topics: 'order_support' | 'return_request' | 'maker_question' | 'general'. Pre-select 'maker_question' if maker param is present, or 'return_request' if topic=return.
+>    - Fields: name, email, topic, optional orderNumber (shown for order_support/return_request), optional maker/product read-only badge when passed, message.
+>    - Client validation + clear honest demo-mode confirmation banner on submit (explaining that live email/ticket delivery awaits SMTP/Resend keys in production, and showing a summary of the inquiry with links to /track and /returns — do NOT pretend an email was actually sent).
+>    - Mount <ContactInquiryForm /> cleanly on app/src/app/[locale]/contact/page.tsx.
+>
+> 2. TR-07 (Fix 'Message Maker' dead-ends):
+>    - In app/src/components/ProductDetailView.tsx: change the 'Message Maker' link from '/makers' to '/contact?maker=' + encodeURIComponent(product.sellerSlug ?? product.makerEn) + '&product=' + encodeURIComponent(product.slug) + '&topic=maker_question'.
+>    - In app/src/components/MakersDirectory.tsx: change the 'Message Maker' link from '/account' to '/contact?maker=' + encodeURIComponent(maker.slug) + '&topic=maker_question'.
+>
+> 3. TR-09 ('My Orders' history in AccountPortal.tsx):
+>    - Inspect app/src/db/schema.ts, app/src/db/index.ts, and app/src/modules/orders/queries.ts first.
+>    - Create GET /api/account/orders (app/src/app/api/account/orders/route.ts):
+>      * Requires authenticated session via auth(); return 401 JSON if unauthenticated.
+>      * Uses asUser(session.user.id, ...) RLS (NOT rawDb unless strictly needed — verify how /api/account/addresses/route.ts does it and follow the exact same pattern).
+>      * Returns up to 20 most recent orders for that user (id, number, status, totalPaisa, currency, createdAt).
+>    - In app/src/components/AccountPortal.tsx:
+>      * When signed in, fetch /api/account/orders and render a clean 'My Orders' card showing order number, date, localized status badge, formatted BDT total (formatPaisaToBdt), and a link to '/track?order=' + encodeURIComponent(order.number) (note: also check whether /track allows authenticated users to view their own order without guestToken — if not, handle cleanly in app/src/modules/orders/queries.ts or track/page.tsx so logged-in owners can view their order directly from My Orders!).
+>      * Include a clean empty state ('No orders yet' + link to /shop) and a 'Request Return' link to /contact?topic=return&order=<number> for delivered orders.
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Dispatch Status:** `completed (exit 0)`

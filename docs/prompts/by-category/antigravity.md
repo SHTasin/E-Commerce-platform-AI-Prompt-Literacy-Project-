@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 400
-- **Human prompts (`P-NNN`):** 156
+- **Entries in this file:** 401
+- **Human prompts (`P-NNN`):** 157
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-173 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 400 / 461
-- **Generated:** 2026-12-21 12:00 (+06:00)
+- **Entry IDs:** P-001 – P-174 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 401 / 466
+- **Generated:** 2026-12-21 12:07 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 400** — 156 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 401** — 157 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 156 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 157 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -40,7 +40,7 @@
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium (Medium)` | 4 |
+| `Gemini Helium (Medium)` | 5 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -50,7 +50,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 400 |
+| `Antigravity` | 401 |
 
 ### Counts by role (delegated prompts)
 
@@ -174,7 +174,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 62 |
+| `antigravity` | 63 |
 
 ### Counts by effort
 
@@ -183,7 +183,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 62 |
+| `medium` | 63 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -191,7 +191,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 156 |
+| `logged (human prompt)` | 157 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -314,7 +314,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 156
+## Human Prompts (`P-NNN`) — 157
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2193,7 +2193,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > what next left?
 
-**Outcome:** PENDING: summarizing remaining trust-pack tasks and overall TODO backlog
+**Outcome:** Summarized remaining 7 Trust Pack tasks (TR-02, TR-06..TR-11) and high-level unchecked milestones from docs/trackers/TODO.md.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-174`)
+
+### P-174 · 2026-12-21 12:03 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> make all the things that can be done by you
+
+**Outcome:** PENDING: executing Trust Pack 2 (TR-02, TR-06, TR-08, TR-11) and Trust Pack 3 (TR-07, TR-09, TR-10) via OpenCode DeepSeek
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

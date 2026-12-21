@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import {
   ArrowUpRight,
+  CheckCircle2,
   MapPin,
   ShieldCheck,
   Sparkles,
@@ -52,6 +53,50 @@ export function MakersDirectory({
             <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden="true" />
             {t("workshopCount", { count: makers.length })}
           </p>
+        </div>
+      </section>
+
+      <section
+        id="verified-standard"
+        className="scroll-mt-24 border-b border-border bg-bg"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
+            <h2 className="inline-flex items-center gap-2 font-display text-lg font-medium text-ink">
+              <ShieldCheck className="h-4 w-4 text-success" aria-hidden="true" />
+              {t("verifiedStandardTitle")}
+            </h2>
+            <ul className="mt-3 grid gap-2 text-xs text-ink-muted sm:grid-cols-2">
+              <li className="flex items-start gap-2">
+                <CheckCircle2
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+                  aria-hidden="true"
+                />
+                <span>{t("verifiedStandardWorkshop")}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+                  aria-hidden="true"
+                />
+                <span>{t("verifiedStandardListing")}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+                  aria-hidden="true"
+                />
+                <span>{t("verifiedStandardPricing")}</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success"
+                  aria-hidden="true"
+                />
+                <span>{t("verifiedStandardCod")}</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -113,7 +158,7 @@ export function MakersDirectory({
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                     <Link
-                      href="/account"
+                      href={`/contact?maker=${encodeURIComponent(maker.slug)}&topic=maker_question`}
                       className="haat-press inline-flex min-h-[44px] items-center justify-center rounded-md border border-border bg-surface px-4 text-xs font-medium text-ink hover:border-primary hover:bg-surface-warm"
                     >
                       {t("viewWorkshop")}

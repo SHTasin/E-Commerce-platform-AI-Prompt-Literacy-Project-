@@ -25,9 +25,11 @@ export default async function TrackPage({
   const orderNumber = searchParamsObj.order;
   const guestToken = searchParamsObj.token;
 
+  // trackOrder() also resolves authenticated owners by session userId, so a
+  // signed-in buyer can open their own order from "My Orders" without a guest token.
   let orderData = null;
-  if (orderNumber && guestToken) {
-    orderData = await trackOrder(orderNumber, guestToken);
+  if (orderNumber) {
+    orderData = await trackOrder(orderNumber, guestToken ?? "");
   }
 
   return (

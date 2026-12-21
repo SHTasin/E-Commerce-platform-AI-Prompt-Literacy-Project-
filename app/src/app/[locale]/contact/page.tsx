@@ -2,8 +2,32 @@ import { setRequestLocale } from "next-intl/server";
 import { Clock, Mail, PackageSearch, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { PolicyShell, PolicySection } from "@/components/PolicyShell";
+import {
+  ContactInquiryForm,
+  type InquiryTopic,
+} from "@/components/ContactInquiryForm";
 
 type Locale = "en" | "bn";
+
+const TOPIC_PARAMS: Record<string, InquiryTopic> = {
+  order_support: "order_support",
+  return: "return_request",
+  return_request: "return_request",
+  maker_question: "maker_question",
+  general: "general",
+};
+
+function resolveInitialTopic(
+  topicParam: string | undefined,
+  makerParam: string | undefined,
+  orderParam: string | undefined
+): InquiryTopic {
+  const explicit = topicParam ? TOPIC_PARAMS[topicParam] : undefined;
+  if (explicit) return explicit;
+  if (makerParam) return "maker_question";
+  if (orderParam) return "order_support";
+  return "general";
+}
 
 const COPY: Record<
   Locale,
@@ -138,13 +162,17 @@ const COPY: Record<
 
 export default async function ContactPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ maker?: string; product?: string; topic?: string; order?: string }>;
 }) {
   const { locale } = await params;
+  const query = await searchParams;
   setRequestLocale(locale);
   const safeLocale: Locale = locale === "bn" ? "bn" : "en";
   const copy = COPY[safeLocale];
+  const initialTopic = resolveInitialTopic(query.topic, query.maker, query.order);
 
   return (
     <PolicyShell
@@ -196,6 +224,15 @@ export default async function ContactPage({
           ))}
         </div>
       </section>
+
+      <ContactInquiryForm
+        key={`${initialTopic}:${query.maker ?? ""}:${query.product ?? ""}:${query.order ?? ""}`}
+        locale={safeLocale}
+        initialTopic={initialTopic}
+        maker={query.maker?.slice(0, 120)}
+        product={query.product?.slice(0, 160)}
+        order={query.order?.slice(0, 64)}
+      />
 
       {copy.sections.map((section) => (
         <PolicySection key={section.title} title={section.title}>

@@ -411,6 +411,16 @@ export function ProductDetailView({
                 </Link>
               </span>
             </div>
+            <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
+              <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+              <span>{t("verifiedMakerNote")}</span>
+              <Link
+                href="/makers#verified-standard"
+                className="font-medium text-primary hover:underline"
+              >
+                {t("verifiedMakerLearnMore")}
+              </Link>
+            </p>
 
             <div className="mt-5 flex flex-wrap items-baseline gap-3">
               <span className="tabular-price font-display text-3xl font-medium text-ink">
@@ -514,7 +524,9 @@ export function ProductDetailView({
                 <span>{wishlisted ? t("wishlistSaved") : t("wishlistSave")}</span>
               </button>
               <Link
-                href="/makers"
+                href={`/contact?maker=${encodeURIComponent(
+                  product.sellerSlug ?? product.makerEn
+                )}&product=${encodeURIComponent(product.slug)}&topic=maker_question`}
                 className="haat-press inline-flex min-h-[48px] items-center justify-center rounded-md border border-border bg-surface px-5 text-sm font-medium text-ink hover:border-primary hover:bg-surface-warm"
               >
                 {t("askMaker")}

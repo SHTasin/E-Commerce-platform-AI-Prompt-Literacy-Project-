@@ -105,14 +105,23 @@ export function TrustedBrandsMarquee({ locale }: { locale: "en" | "bn" }) {
 
   return (
     <section
-      aria-label={locale === "bn" ? "যাদের আস্থায় আমরা" : "Trusted by"}
+      aria-label={
+        locale === "bn"
+          ? "সমর্থিত / ডেমো-প্রস্তুত ইকোসিস্টেম"
+          : "Supported / Demo-Ready Ecosystem"
+      }
       className="overflow-hidden border-b border-border bg-surface py-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
           {locale === "bn"
-            ? "দেশের শীর্ষ কারিগর ও পার্টনারদের আস্থায়"
-            : "Trusted by Bangladesh's Makers, Couriers & Payment Partners"}
+            ? "সমর্থিত / ডেমো-প্রস্তুত ইকোসিস্টেম"
+            : "Supported / Demo-Ready Ecosystem"}
+        </p>
+        <p className="mx-auto mt-1.5 max-w-2xl text-center text-[11px] leading-relaxed text-ink-muted">
+          {locale === "bn"
+            ? "বাংলাদেশের কারিগর সংঘ, কুরিয়ার পার্টনার ও পেমেন্ট পদ্ধতি — প্রতিটি পার্টনারের সাথে লাইভ চুক্তির দাবি নয়, ডেমো-প্রস্তুত সংযুক্তি।"
+            : "Bangladesh's artisan guilds, courier partners, and payment methods — shown as demo-ready integrations, not live merchant or API contracts with every partner."}
         </p>
       </div>
 

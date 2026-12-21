@@ -6,35 +6,35 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 47
-- **Human prompts (`P-NNN`):** 18
-- **Delegated prompts (`SA-NNN`):** 29
-- **Entry IDs:** P-109 – P-172 (human) · SA-128 – SA-286 (delegated)
-- **Share of all prompts:** 47 / 461
-- **Generated:** 2026-12-21 12:00 (+06:00)
+- **Entries in this file:** 51
+- **Human prompts (`P-NNN`):** 20
+- **Delegated prompts (`SA-NNN`):** 31
+- **Entry IDs:** P-109 – P-176 (human) · SA-128 – SA-288 (delegated)
+- **Share of all prompts:** 51 / 466
+- **Generated:** 2026-12-21 12:07 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 47** — 18 human (`P-NNN`) + 29 delegated (`SA-NNN`)
+**Total entries: 51** — 20 human (`P-NNN`) + 31 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 18 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 29 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 20 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 31 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
+| `opencode/deepseek-v4.1-flash-free` | 13 |
 | `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 12 |
-| `opencode/deepseek-v4.1-flash-free` | 11 |
 | `mimo-v2.6-flash-free` | 6 |
+| `deepseek-v4.1-flash-free` | 5 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
-| `deepseek-v4.1-flash-free` | 3 |
 | `DeepSeek V4.1 Flash 1214 Free (Bifrost)` | 2 |
 | `DeepSeek V4.1 Flash 1214 Free` | 1 |
 | `deepseek-v4.1-flash-1214-free` | 1 |
@@ -45,33 +45,33 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 47 |
+| `OpenCode` | 51 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode` | 18 |
+| `OpenCode` | 20 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode CLI (opencode v2.6.4)` | 13 |
+| `OpenCode CLI (opencode v2.6.4)` | 15 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 45 |
+| `Default` | 49 |
 | `High` | 2 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 23 |
-| `logged (human prompt)` | 18 |
+| `completed (exit 0)` | 25 |
+| `logged (human prompt)` | 20 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 | `completed (exit 1)` | 2 |
 
-## Human Prompts (`P-NNN`) — 18
+## Human Prompts (`P-NNN`) — 20
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -609,7 +609,55 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Implemented Trust Pack 1: cleaned EN/BN shopper copy (TR-05), added bilingual privacy/terms/returns/shipping/contact pages with PolicyShell + Footer trust/policy links (TR-01), upgraded /track lookup form, copy buttons, and Package icon tiles (TR-03), and unified PDP rating summary with live reviews state (TR-04). `pnpm check:no-hex && pnpm typecheck && pnpm lint` all pass (0 errors).
 
-## Delegated Prompts (`SA-NNN`) — 29
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-175`)
+
+### P-175 · 2026-12-21 12:03 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d68cd23adffe1yxKClqU3O05ZD`
+
+**Prompt (verbatim):**
+
+> Implement Trust Pack 2 (TR-02, TR-06, TR-08, TR-11) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Keep diffs clean, minimal, and follow repo conventions:
+>
+> 1. TR-02 (Honest checkout payment labeling in app/messages/en.json, app/messages/bn.json, and app/src/app/[locale]/checkout/client.tsx):
+>    - Keep COD, bKash, and SSLCommerz options selectable, but make copy 100% honest for demo/sandbox mode:
+>      * Clarify that bKash & SSLCommerz place the order as pending confirmation (no live card or wallet charge is collected yet in this demo environment).
+>      * Show a subtle inline 'Demo / Sandbox — no real charge' badge/note next to bKash & SSLCommerz options and update checkout.secureCheckout to accurate wording (no misleading claim that a live encrypted card payment was charged).
+>    - Keep existing JSON keys intact.
+>
+> 2. TR-06 (Accurate partner/courier badges in app/src/components/TrustedBrandsMarquee.tsx):
+>    - Update section heading and subtitle so it honestly presents Bangladesh's ecosystem of artisan guilds, courier partners, and payment methods (clearly noting 'Supported / Demo-Ready Ecosystem' instead of implying live merchant/API contracts for every partner).
+>    - Keep the existing marquee animation, layout, and tokens.
+>
+> 3. TR-08 (Verified BD Maker explainer on app/src/components/MakersDirectory.tsx and app/src/components/ProductDetailView.tsx):
+>    - Add a clean, compact 'What Verified BD Maker means' card/details block on /makers (explaining workshop & craft-origin check, authentic handloom/artisan listing review, transparent BDT pricing, and Open-Box COD eligibility — without inventing fake trade license numbers).
+>    - Add a concise info line/tooltip or compact inline note beneath the maker/verified area in ProductDetailView.tsx linking to /makers#verified-standard.
+>
+> 4. TR-11 (Checkout reassurance card in app/src/app/[locale]/checkout/client.tsx):
+>    - In the Order Summary sidebar:
+>      * Add an 'Edit Bag' button/link that calls setBagOpen(true) from useBag() (or links to //shop when empty).
+>      * Show the estimated delivery window (using estimateBdShippingPaisa when division/district are chosen, or '2-5 working days nationwide' default).
+>      * Add a compact Open-Box COD & Buyer Protection card (1. Inspect before paying, 2. 7-day easy returns for damaged/wrong items linking to /returns, 3. Save your tracking token after placing a guest order — you can look it up anytime on /track).
+>    - On the Order Success screen:
+>      * Add a one-click Copy button (with 'Copied!' feedback) for the Order Number and Guest Tracking Token, plus a clear reminder to save both.
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Outcome:** Implemented Trust Pack 2 (TR-02, TR-06, TR-08, TR-11) across `app/messages/{en,bn}.json`, `checkout/client.tsx`, `TrustedBrandsMarquee.tsx`, `MakersDirectory.tsx`, and `ProductDetailView.tsx`; `check:no-hex`, `typecheck`, and `lint` all pass (0 errors; 1 pre-existing warning).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-176`)
+
+### P-176 · 2026-12-21 12:05 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d68cb9a96ffe3eM0ngjMuT9Qiq`
+
+**Prompt (verbatim):**
+
+> Implement Trust Pack 3 (TR-07, TR-09, TR-10) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Follow repo conventions carefully (Zod validation, import 'server-only' where appropriate, asUser() RLS for authenticated DB reads): 1. TR-10 Contact form client component app/src/components/ContactInquiryForm.tsx bilingual EN/BN, query params via props from contact/page.tsx, topics order_support/return_request/maker_question/general, fields name/email/topic/optional orderNumber/optional maker-product read-only badge/message, client validation + honest demo-mode confirmation banner (no fake email sent), summary with links to /track and /returns. 2. TR-07 fix Message Maker dead-ends in ProductDetailView.tsx and MakersDirectory.tsx to link to /contact?... 3. TR-09 GET /api/account/orders with auth() + asUser() RLS, up to 20 recent orders; AccountPortal.tsx My Orders card with empty state and Request Return link; ensure /track allows authenticated owners to view their own order.
+
+**Outcome:** (P-176) Implemented TR-10 (`ContactInquiryForm.tsx` + contact page query-param wiring), TR-07 (ProductDetailView/MakersDirectory Message Maker links to `/contact?...`), and TR-09 (`GET /api/account/orders` via auth()+asUser() RLS, My Orders card in AccountPortal, track page owner lookup). `pnpm check:no-hex && pnpm typecheck && pnpm lint` pass (1 pre-existing warning).
+
+## Delegated Prompts (`SA-NNN`) — 31
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -1389,6 +1437,78 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 >    - In app/src/components/ProductDetailView.tsx, unify the top star rating summary with the live /api/reviews state once loaded:
 >      * While reviewsLoading is true, show a subtle loading text instead of conflicting static numbers.
 >      * Once loaded, if totalCount > 0 show live averageRating and totalCount; if totalCount === 0 show a friendly 'No buyer reviews yet' link jumping to #pdp-reviews-heading (never show a static 4.8 (24) above a '0 reviews' section).
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-287`)
+
+### SA-287 · 2026-12-21 12:05 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (trust-pack-2-oc) · Target: `worktree:trust-pack-2-oc`
+
+**Delegated Prompt (verbatim):**
+
+> Implement Trust Pack 2 (TR-02, TR-06, TR-08, TR-11) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Keep diffs clean, minimal, and follow repo conventions:
+>
+> 1. TR-02 (Honest checkout payment labeling in app/messages/en.json, app/messages/bn.json, and app/src/app/[locale]/checkout/client.tsx):
+>    - Keep COD, bKash, and SSLCommerz options selectable, but make copy 100% honest for demo/sandbox mode:
+>      * Clarify that bKash & SSLCommerz place the order as pending confirmation (no live card or wallet charge is collected yet in this demo environment).
+>      * Show a subtle inline 'Demo / Sandbox — no real charge' badge/note next to bKash & SSLCommerz options and update checkout.secureCheckout to accurate wording (no misleading claim that a live encrypted card payment was charged).
+>    - Keep existing JSON keys intact.
+>
+> 2. TR-06 (Accurate partner/courier badges in app/src/components/TrustedBrandsMarquee.tsx):
+>    - Update section heading and subtitle so it honestly presents Bangladesh's ecosystem of artisan guilds, courier partners, and payment methods (clearly noting 'Supported / Demo-Ready Ecosystem' instead of implying live merchant/API contracts for every partner).
+>    - Keep the existing marquee animation, layout, and tokens.
+>
+> 3. TR-08 (Verified BD Maker explainer on app/src/components/MakersDirectory.tsx and app/src/components/ProductDetailView.tsx):
+>    - Add a clean, compact 'What Verified BD Maker means' card/details block on /makers (explaining workshop & craft-origin check, authentic handloom/artisan listing review, transparent BDT pricing, and Open-Box COD eligibility — without inventing fake trade license numbers).
+>    - Add a concise info line/tooltip or compact inline note beneath the maker/verified area in ProductDetailView.tsx linking to /makers#verified-standard.
+>
+> 4. TR-11 (Checkout reassurance card in app/src/app/[locale]/checkout/client.tsx):
+>    - In the Order Summary sidebar:
+>      * Add an 'Edit Bag' button/link that calls setBagOpen(true) from useBag() (or links to //shop when empty).
+>      * Show the estimated delivery window (using estimateBdShippingPaisa when division/district are chosen, or '2-5 working days nationwide' default).
+>      * Add a compact Open-Box COD & Buyer Protection card (1. Inspect before paying, 2. 7-day easy returns for damaged/wrong items linking to /returns, 3. Save your tracking token after placing a guest order — you can look it up anytime on /track).
+>    - On the Order Success screen:
+>      * Add a one-click Copy button (with 'Copied!' feedback) for the Order Number and Guest Tracking Token, plus a clear reminder to save both.
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-288`)
+
+### SA-288 · 2026-12-21 12:07 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (trust-pack-3-oc) · Target: `worktree:trust-pack-3-oc`
+
+**Delegated Prompt (verbatim):**
+
+> Implement Trust Pack 3 (TR-07, TR-09, TR-10) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Follow repo conventions carefully (Zod validation, import 'server-only' where appropriate, asUser() RLS for authenticated DB reads):
+>
+> 1. TR-10 (Contact / Support / Maker Inquiry / Return-Request form on /contact):
+>    - Create a client component app/src/components/ContactInquiryForm.tsx (bilingual EN/BN, token-only styling).
+>    - Read optional query params (maker, product, topic, order) via props passed from app/src/app/[locale]/contact/page.tsx (searchParams Promise).
+>    - Support topics: 'order_support' | 'return_request' | 'maker_question' | 'general'. Pre-select 'maker_question' if maker param is present, or 'return_request' if topic=return.
+>    - Fields: name, email, topic, optional orderNumber (shown for order_support/return_request), optional maker/product read-only badge when passed, message.
+>    - Client validation + clear honest demo-mode confirmation banner on submit (explaining that live email/ticket delivery awaits SMTP/Resend keys in production, and showing a summary of the inquiry with links to /track and /returns — do NOT pretend an email was actually sent).
+>    - Mount <ContactInquiryForm /> cleanly on app/src/app/[locale]/contact/page.tsx.
+>
+> 2. TR-07 (Fix 'Message Maker' dead-ends):
+>    - In app/src/components/ProductDetailView.tsx: change the 'Message Maker' link from '/makers' to '/contact?maker=' + encodeURIComponent(product.sellerSlug ?? product.makerEn) + '&product=' + encodeURIComponent(product.slug) + '&topic=maker_question'.
+>    - In app/src/components/MakersDirectory.tsx: change the 'Message Maker' link from '/account' to '/contact?maker=' + encodeURIComponent(maker.slug) + '&topic=maker_question'.
+>
+> 3. TR-09 ('My Orders' history in AccountPortal.tsx):
+>    - Inspect app/src/db/schema.ts, app/src/db/index.ts, and app/src/modules/orders/queries.ts first.
+>    - Create GET /api/account/orders (app/src/app/api/account/orders/route.ts):
+>      * Requires authenticated session via auth(); return 401 JSON if unauthenticated.
+>      * Uses asUser(session.user.id, ...) RLS (NOT rawDb unless strictly needed — verify how /api/account/addresses/route.ts does it and follow the exact same pattern).
+>      * Returns up to 20 most recent orders for that user (id, number, status, totalPaisa, currency, createdAt).
+>    - In app/src/components/AccountPortal.tsx:
+>      * When signed in, fetch /api/account/orders and render a clean 'My Orders' card showing order number, date, localized status badge, formatted BDT total (formatPaisaToBdt), and a link to '/track?order=' + encodeURIComponent(order.number) (note: also check whether /track allows authenticated users to view their own order without guestToken — if not, handle cleanly in app/src/modules/orders/queries.ts or track/page.tsx so logged-in owners can view their order directly from My Orders!).
+>      * Include a clean empty state ('No orders yet' + link to /shop) and a 'Request Return' link to /contact?topic=return&order=<number> for delivered orders.
 >
 > Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 

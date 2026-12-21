@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { Check, ShieldCheck, Truck } from "lucide-react";
+import { Check, Copy, ShieldCheck, Truck } from "lucide-react";
+import { Link } from "@/i18n/routing";
 import {
   getDivisions,
   getDistrictsByDivision,
@@ -15,6 +16,7 @@ import {
   estimateBdShippingPaisa,
   formatPaisaToBdt,
   isValidBdPhone,
+  toBengaliDigits,
 } from "@/lib/format";
 import { useBag } from "@/components/BagContext";
 
@@ -35,7 +37,7 @@ export function CheckoutView({
   const tCheckout = useTranslations("checkout");
   const tBag = useTranslations("bag");
   const router = useRouter();
-  const { bag, bagSubtotal, clearBag } = useBag();
+  const { bag, bagSubtotal, clearBag, setBagOpen } = useBag();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -53,6 +55,30 @@ export function CheckoutView({
   const [busy, setBusy] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [guestToken, setGuestToken] = useState<string>("");
+  const [copiedField, setCopiedField] = useState<"order" | "token" | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
+
+  async function copyToClipboard(value: string, field: "order" | "token") {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = value;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      setCopiedField(field);
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopiedField(null), 1800);
+    } catch {
+      // Clipboard unavailable: keep the details visible for manual copying.
+    }
+  }
 
   // Pre-fill if user is logged in
   useEffect(() => {
@@ -138,6 +164,18 @@ export function CheckoutView({
 
   const totalWithShipping = bagSubtotal + shippingCost;
 
+  const deliveryEta = useMemo(() => {
+    if (!formData.division || !formData.district) {
+      return null;
+    }
+    const etaDays = estimateBdShippingPaisa(
+      formData.division,
+      formData.district,
+      formData.upazila
+    ).etaDays;
+    return locale === "bn" ? toBengaliDigits(etaDays) : etaDays;
+  }, [formData.division, formData.district, formData.upazila, locale]);
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validateForm()) return;
@@ -217,11 +255,54 @@ export function CheckoutView({
             <p className="mt-2 text-ink-muted">
               {tCheckout("orderSuccessBody")}
             </p>
-            <p className="mt-4 text-2xl font-semibold text-ink">
-              #{orderNumber}
-            </p>
-            <p className="mt-2 text-sm text-ink-muted">
-              {tCheckout("orderTrackingToken", { token: guestToken })}
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                {tCheckout("orderNumberLabel")}
+              </p>
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
+                <p className="text-2xl font-semibold text-ink">#{orderNumber}</p>
+                <button
+                  type="button"
+                  onClick={() => void copyToClipboard(orderNumber, "order")}
+                  className="haat-press inline-flex min-h-[36px] items-center gap-1 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-ink hover:bg-surface-warm"
+                >
+                  {copiedField === "order" ? (
+                    <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {copiedField === "order"
+                    ? tCheckout("copied")
+                    : tCheckout("copy")}
+                </button>
+              </div>
+            </div>
+            <div className="mt-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                {tCheckout("guestTokenLabel")}
+              </p>
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
+                <code className="break-all rounded-md border border-border bg-surface-warm px-2.5 py-1 font-mono text-sm text-ink">
+                  {guestToken}
+                </code>
+                <button
+                  type="button"
+                  onClick={() => void copyToClipboard(guestToken, "token")}
+                  className="haat-press inline-flex min-h-[36px] items-center gap-1 rounded-md border border-border bg-surface px-2.5 text-xs font-medium text-ink hover:bg-surface-warm"
+                >
+                  {copiedField === "token" ? (
+                    <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  {copiedField === "token"
+                    ? tCheckout("copied")
+                    : tCheckout("copy")}
+                </button>
+              </div>
+            </div>
+            <p className="mt-4 rounded-lg border border-border bg-surface-warm/60 px-3 py-2 text-xs text-ink-muted">
+              {tCheckout("saveDetailsReminder")}
             </p>
             <div className="mt-8 space-y-3">
               <button
@@ -548,9 +629,14 @@ export function CheckoutView({
                         className="h-4 w-4 text-primary"
                       />
                       <div>
-                        <p className="text-sm font-medium text-ink">
-                          {tCheckout("bkash")}
-                        </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-sm font-medium text-ink">
+                            {tCheckout("bkash")}
+                          </p>
+                          <span className="inline-flex items-center rounded-full border border-border bg-surface-warm px-2 py-0.5 text-[10px] font-medium text-ink-muted">
+                            {tCheckout("demoBadge")}
+                          </span>
+                        </div>
                         <p className="text-xs text-ink-muted">
                           {tCheckout("bkashDesc")}
                         </p>
@@ -566,15 +652,23 @@ export function CheckoutView({
                         className="h-4 w-4 text-primary"
                       />
                       <div>
-                        <p className="text-sm font-medium text-ink">
-                          {tCheckout("sslcommerz")}
-                        </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-sm font-medium text-ink">
+                            {tCheckout("sslcommerz")}
+                          </p>
+                          <span className="inline-flex items-center rounded-full border border-border bg-surface-warm px-2 py-0.5 text-[10px] font-medium text-ink-muted">
+                            {tCheckout("demoBadge")}
+                          </span>
+                        </div>
                         <p className="text-xs text-ink-muted">
                           {tCheckout("sslcommerzDesc")}
                         </p>
                       </div>
                     </label>
                   </div>
+                  <p className="mt-3 rounded-lg border border-border bg-surface-warm/60 px-3 py-2 text-xs text-ink-muted">
+                    {tCheckout("pendingConfirmationNote")}
+                  </p>
                 </div>
               </div>
             </section>
@@ -601,9 +695,27 @@ export function CheckoutView({
           {/* Order Summary */}
           <div className="lg:col-span-1">
             <div className="haat-glass sticky top-24 rounded-2xl border p-6">
-              <h3 className="font-display text-lg font-medium text-ink">
-                {tCheckout("orderSummary")}
-              </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-lg font-medium text-ink">
+                  {tCheckout("orderSummary")}
+                </h3>
+                {bag.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => setBagOpen(true)}
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    {tCheckout("editBag")}
+                  </button>
+                ) : (
+                  <Link
+                    href="/shop"
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    {tCheckout("editBag")}
+                  </Link>
+                )}
+              </div>
               <div className="mt-4 space-y-3">
                 {bag.map((item) => (
                   <div key={item.sku} className="flex gap-3 text-xs">
@@ -652,6 +764,46 @@ export function CheckoutView({
                     {formatPaisaToBdt(totalWithShipping, locale)}
                   </span>
                 </div>
+              </div>
+              <div className="mt-4 flex items-start gap-2 rounded-lg border border-border bg-surface-warm/60 px-3 py-2.5 text-xs text-ink-muted">
+                <Truck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+                <div>
+                  <p className="font-medium text-ink">
+                    {tCheckout("estimatedDelivery")}
+                  </p>
+                  <p>
+                    {deliveryEta
+                      ? tCheckout("deliveryEta", { days: deliveryEta })
+                      : tCheckout("deliveryDefault")}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 rounded-xl border border-border bg-surface-warm/60 p-3.5 text-[11px] text-ink-muted">
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
+                  <ShieldCheck className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                  {tCheckout("buyerProtectionTitle")}
+                </p>
+                <ol className="mt-2 list-decimal space-y-1.5 pl-4">
+                  <li>{tCheckout("buyerProtectInspect")}</li>
+                  <li>
+                    {tCheckout("buyerProtectReturns")}{" "}
+                    <Link
+                      href="/returns"
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {tCheckout("buyerProtectReturnsLink")}
+                    </Link>
+                  </li>
+                  <li>
+                    {tCheckout("buyerProtectTrack")}{" "}
+                    <Link
+                      href="/track"
+                      className="font-medium text-primary hover:underline"
+                    >
+                      {tCheckout("buyerProtectTrackLink")}
+                    </Link>
+                  </li>
+                </ol>
               </div>
               <div className="mt-4 flex items-start gap-2 text-[11px] text-ink-muted">
                 <ShieldCheck className="h-3.5 w-3.5 text-success" />

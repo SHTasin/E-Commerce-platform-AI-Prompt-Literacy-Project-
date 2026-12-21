@@ -165,16 +165,16 @@
 ## 🛡️ Trust & Buyer Confidence Audit (`P-169` / `P-170`)
 
 - [x] **TR-01 (High)** Legal, policy & contact pages (`/privacy`, `/terms`, `/returns`, `/shipping`, `/contact`) + turn unclickable `Footer.tsx` trust badges into real links with demo-safe support details *(Trust Pack 1 — OpenCode DeepSeek `SA-286`, verified 0 hex/TS/lint)*
-- [ ] **TR-02 (High)** Honest checkout payment labeling for `bKash` / `Nagad` / `SSLCommerz` (clarify sandbox/demo confirmation vs live gateway charge until merchant keys are connected)
+- [x] **TR-02 (High)** Honest checkout payment labeling for `bKash` / `Nagad` / `SSLCommerz` (clarify sandbox/demo confirmation vs live gateway charge until merchant keys are connected) *(Trust Pack 2 — OpenCode DeepSeek `SA-287`)*
 - [x] **TR-03 (High)** Order Tracking (`/track`) lookup form when URL params are missing, real item thumbnails (styled `Package` icon tile replacing empty placeholder divs), and one-click copy buttons for order number / tracking number *(Trust Pack 1 — OpenCode DeepSeek `SA-286`)*
 - [x] **TR-04 (High)** Unify PDP top star rating with live `/api/reviews` count/average so top summary never contradicts the Reviews section below *(Trust Pack 1 — OpenCode DeepSeek `SA-286`)*
 - [x] **TR-05 (High)** Strip exposed internal/dev jargon (`ADR-008`, `ADR-006`, `PostgreSQL 16 RLS`, `Auth.js v5`, `RBAC`) from shopper-facing EN/BN copy and move dev/internal links out of primary shopper footer slots *(Trust Pack 1 — OpenCode DeepSeek `SA-286`)*
-- [ ] **TR-06 (High)** Make partner/courier badges in `TrustedBrandsMarquee.tsx` accurate (label planned/supported integrations honestly instead of implying live integrations with hardcoded `"Haat Logistics"`)
-- [ ] **TR-07 (Medium)** Fix broken "Message Maker" dead-ends (`ProductDetailView.tsx` → `/makers`, `MakersDirectory.tsx` → `/account`) with a real maker inquiry modal/form or `/contact?maker=<slug>`
-- [ ] **TR-08 (Medium)** Add "What Verified BD Maker means" explainer (verification checklist, workshop region, response expectation) on PDP & `/makers`
-- [ ] **TR-09 (Medium)** Add "My Orders" order history list inside `AccountPortal.tsx` for logged-in buyers (status, tracking link, return action)
-- [ ] **TR-10 (Medium)** Add real customer support/contact inquiry form + post-delivery return-request entry point matching the 7-day return & 9am–9pm support promises
-- [ ] **TR-11 (Medium)** Add checkout reassurance card (Open-Box COD step-by-step explainer, estimated delivery window, "Edit Bag" link, and guest tracking-token save warning)
+- [x] **TR-06 (High)** Make partner/courier badges in `TrustedBrandsMarquee.tsx` accurate (honest Supported / Demo-Ready Ecosystem labels) *(Trust Pack 2 — OpenCode DeepSeek `SA-287`)*
+- [x] **TR-07 (Medium)** Fix broken "Message Maker" dead-ends (`ProductDetailView.tsx` & `MakersDirectory.tsx` → `/contact?maker=<slug>&topic=maker_question`) *(Trust Pack 3 — OpenCode DeepSeek `SA-288`)*
+- [x] **TR-08 (Medium)** Add "What Verified BD Maker means" explainer (`#verified-standard` on `/makers` + inline link on PDP) *(Trust Pack 2 — OpenCode DeepSeek `SA-287`)*
+- [x] **TR-09 (Medium)** Add "My Orders" order history list inside `AccountPortal.tsx` backed by `GET /api/account/orders` (`asUser()` RLS) + owner-direct `/track?order=...` lookup *(Trust Pack 3 — OpenCode DeepSeek `SA-288`)*
+- [x] **TR-10 (Medium)** Add bilingual `ContactInquiryForm` on `/contact` (order support, return request, maker question, general) with honest demo-mode confirmation *(Trust Pack 3 — OpenCode DeepSeek `SA-288`)*
+- [x] **TR-11 (Medium)** Add checkout reassurance card (Open-Box COD explainer, ETA window, "Edit Bag" button, guest tracking-token reminder + Copy buttons on success screen) *(Trust Pack 2 — OpenCode DeepSeek `SA-287`)*
 
 ---
 
