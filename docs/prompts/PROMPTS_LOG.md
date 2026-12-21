@@ -2070,3 +2070,13 @@
 > Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 
 **Outcome:** Implemented Trust Pack 1: cleaned EN/BN shopper copy (TR-05), added bilingual privacy/terms/returns/shipping/contact pages with PolicyShell + Footer trust/policy links (TR-01), upgraded /track lookup form, copy buttons, and Package icon tiles (TR-03), and unified PDP rating summary with live reviews state (TR-04). `pnpm check:no-hex && pnpm typecheck && pnpm lint` all pass (0 errors).
+
+---
+
+### P-173 · 2026-12-21 12:00 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> what next left?
+
+**Outcome:** Summarized remaining 7 Trust Pack tasks (TR-02, TR-06..TR-11) and high-level unchecked milestones from docs/trackers/TODO.md.
