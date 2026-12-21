@@ -162,6 +162,22 @@
 
 ---
 
+## 🛡️ Trust & Buyer Confidence Audit (`P-169` / `P-170`)
+
+- [ ] **TR-01 (High)** Legal, policy & contact pages (`/privacy`, `/terms`, `/returns`, `/shipping`, `/contact`, `/faq`) + turn unclickable `Footer.tsx` trust badges into real links with demo-safe support details
+- [ ] **TR-02 (High)** Honest checkout payment labeling for `bKash` / `Nagad` / `SSLCommerz` (clarify sandbox/demo confirmation vs live gateway charge until merchant keys are connected)
+- [ ] **TR-03 (High)** Order Tracking (`/track`) lookup form when URL params are missing, real item thumbnails (replace empty placeholder divs), and one-click copy buttons for order number / tracking number / guest token
+- [ ] **TR-04 (High)** Unify PDP top star rating with live `/api/reviews` count/average so top summary never contradicts the Reviews section below
+- [ ] **TR-05 (High)** Strip exposed internal/dev jargon (`ADR-008`, `ADR-006`, `PostgreSQL 16 RLS`, `Auth.js v5`, `RBAC`) from shopper-facing EN/BN copy and move dev/internal links out of primary shopper footer slots
+- [ ] **TR-06 (High)** Make partner/courier badges in `TrustedBrandsMarquee.tsx` accurate (label planned/supported integrations honestly instead of implying live integrations with hardcoded `"Haat Logistics"`)
+- [ ] **TR-07 (Medium)** Fix broken "Message Maker" dead-ends (`ProductDetailView.tsx` → `/makers`, `MakersDirectory.tsx` → `/account`) with a real maker inquiry modal/form or `/contact?maker=<slug>`
+- [ ] **TR-08 (Medium)** Add "What Verified BD Maker means" explainer (verification checklist, workshop region, response expectation) on PDP & `/makers`
+- [ ] **TR-09 (Medium)** Add "My Orders" order history list inside `AccountPortal.tsx` for logged-in buyers (status, tracking link, return action)
+- [ ] **TR-10 (Medium)** Add real customer support/contact inquiry form + post-delivery return-request entry point matching the 7-day return & 9am–9pm support promises
+- [ ] **TR-11 (Medium)** Add checkout reassurance card (Open-Box COD step-by-step explainer, estimated delivery window, "Edit Bag" link, and guest tracking-token save warning)
+
+---
+
 
 ## ⬜ Phase 5 — Autoresearch & Comprehensive Benchmarking (Weeks 5–6)
 

@@ -2010,3 +2010,13 @@
 > do research on my website and find where the users is not finding it trust worthy... list them and then build them after talking with me
 
 **Outcome:** Audited storefront pages, checkout, track, PDP, footer, makers, and API routes; returned prioritized 11-item trust-gap list and asked user which items to build first.
+
+---
+
+### P-170 · 2026-12-21 11:35 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> add them to todo and start building them... use bifrost deepseek model where possible
+
+**Outcome:** Added all 11 trust-gap items (TR-01..TR-11) to docs/trackers/TODO.md and dispatched Trust Pack 1 (TR-01, TR-03, TR-04, TR-05) to Bifrost DeepSeek via opencode v2.6.4; stopped task after 11 consecutive HTTP retry failures ('failed to execute HTTP request to provider API'). Committed checkpoint and reported failover options.

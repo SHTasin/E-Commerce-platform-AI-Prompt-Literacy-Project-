@@ -6,30 +6,30 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 44
+- **Entries in this file:** 45
 - **Human prompts (`P-NNN`):** 17
-- **Delegated prompts (`SA-NNN`):** 27
-- **Entry IDs:** P-109 – P-135 (human) · SA-128 – SA-284 (delegated)
-- **Share of all prompts:** 44 / 455
-- **Generated:** 2026-12-21 11:32 (+06:00)
+- **Delegated prompts (`SA-NNN`):** 28
+- **Entry IDs:** P-109 – P-135 (human) · SA-128 – SA-285 (delegated)
+- **Share of all prompts:** 45 / 457
+- **Generated:** 2026-12-21 11:40 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 44** — 17 human (`P-NNN`) + 27 delegated (`SA-NNN`)
+**Total entries: 45** — 17 human (`P-NNN`) + 28 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
 | Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 17 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 27 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 28 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 11 |
+| `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 12 |
 | `opencode/deepseek-v4.1-flash-free` | 10 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
@@ -45,7 +45,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 44 |
+| `OpenCode` | 45 |
 
 ### Counts by harness
 
@@ -53,13 +53,13 @@
 |---|---:|
 | `OpenCode` | 17 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
-| `OpenCode CLI (opencode v2.6.4)` | 11 |
+| `OpenCode CLI (opencode v2.6.4)` | 12 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 43 |
+| `Default` | 44 |
 | `High` | 1 |
 
 ### Counts by status
@@ -69,7 +69,7 @@
 | `completed (exit 0)` | 22 |
 | `logged (human prompt)` | 17 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
-| `completed (exit 1)` | 1 |
+| `completed (exit 1)` | 2 |
 
 ## Human Prompts (`P-NNN`) — 17
 
@@ -567,7 +567,7 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Implemented P4-08 AI Dor-Dam: pure floor-clamped deterministic 3-round bilingual engine in [dor-dam.ts](../../app/src/lib/dor-dam.ts), 15 unit tests in [dor-dam.test.ts](../../app/src/lib/__tests__/dor-dam.test.ts), and POST [route.ts](../../app/src/app/api/bargain/route.ts) with same-origin guard, `bargain:ip` 20/60s rate limit, rawDb active/approved pricing, SKIP_ENV_VALIDATION-only demo fallback, and `Cache-Control: no-store`. `pnpm lint`, `pnpm typecheck`, `pnpm check:no-hex`, and dor-dam tests pass; full `pnpm test:run` had one pre-existing timing flake in `search-normalize.test.ts` (236 passed, 1 failed, 8 skipped).
 
-## Delegated Prompts (`SA-NNN`) — 27
+## Delegated Prompts (`SA-NNN`) — 28
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -1265,5 +1265,47 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > - Add a compact "Log out" / "লগ আউট" button on the right side of the option pills bar calling signOut({ callbackUrl: role === "customer" ? `/${locale}/login` : `/${locale}/portals` }), styled cleanly with border-danger/30 bg-bg text-danger hover:bg-danger/10.
 >
 > After editing, run `cd app && npm run typecheck && npm run lint` to verify 0 errors. Do NOT commit or push.
+
+**Dispatch Status:** `completed (exit 1)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-285`)
+
+### SA-285 · 2026-12-21 11:40 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (trust-pack-1) · Target: `worktree:trust-pack-1`
+
+**Delegated Prompt (verbatim):**
+
+> Implement Trust Pack 1 (TR-01, TR-03, TR-04, TR-05) in app/ strictly using existing CSS design tokens (ZERO raw hex colors, ZERO .md files in app/). Follow repo conventions and keep diffs clean and minimal:
+>
+> 1. TR-05 (Clean shopper copy in app/messages/en.json and app/messages/bn.json):
+>    - Remove internal dev jargon from shopper-facing strings:
+>      * account.subtitle: replace Auth.js v5 / PostgreSQL 16 Row-Level Security / ADR-008 with friendly buyer copy about managing your Haat account and saved delivery addresses securely.
+>      * account.rolePanelBody & account.demoSwitchHint: remove RBAC jargon where shown to shoppers; keep simple role descriptions.
+>      * concierge.approveNote: remove '(ADR-006)' and 'Human-in-the-loop' — say simply that you approve before anything is added to your bag.
+>    - Keep all existing JSON keys intact.
+>
+> 2. TR-01 (Legal, policy & contact pages + Footer links):
+>    - Create one shared reusable policy layout component or clean bilingual server pages under app/src/app/[locale]/:
+>      * privacy/page.tsx (Privacy Policy — honest demo/local-ready data handling summary, no fake legal entity numbers)
+>      * terms/page.tsx (Terms & Conditions — orders, COD inspection, cancellations, seller responsibilities)
+>      * returns/page.tsx (7-Day Return & Refund Policy — damaged/wrong items, how to request, Open-Box COD inspection)
+>      * shipping/page.tsx (Shipping & Delivery Policy — 64 districts, BDT estimates, free shipping over ৳2,500 per seller)
+>      * contact/page.tsx (Support & Contact — Dhaka hours 9am-9pm, support@haat.demo placeholder clearly noted as demo, FAQ links, link to /track)
+>    - Wrap each page with SiteHeader and Footer using locale ('en' | 'bn'), matching the existing glassmorphic/token styling (haat-glass, bg-bg, bg-surface, text-ink, text-ink-muted, border-border, text-primary).
+>    - Update app/src/components/Footer.tsx so the trust badges (Customer Support, Easy Returns, Open-Box COD, bKash/Nagad/Cards, Secure Payments & Buyer Privacy) link to /contact, /returns, /shipping, /privacy, and add a clean Policy links row (Privacy, Terms, Returns, Shipping, Contact) while keeping /how-we-built-it and /developers subtly tucked in the bottom line.
+>
+> 3. TR-03 (Order Tracking /track UX):
+>    - In app/src/app/[locale]/track/page.tsx and app/src/app/[locale]/track/client.tsx:
+>      * When orderData is null and no order+token params were provided, show a clean Order Lookup Form (order number + tracking token inputs that navigate to //track?order=...&token=...) instead of immediately showing 'Order Not Found'. Keep 'Order Not Found' only when params were actually supplied and no matching order exists.
+>      * Add small one-click Copy buttons (with 'Copied!' feedback) for the Order Number and each Shipment Tracking Number.
+>      * Replace the empty placeholder thumbnail div in order items with a clean styled package/craft icon tile (lucide Package icon) so it never looks broken/unloaded.
+>
+> 4. TR-04 (PDP rating consistency):
+>    - In app/src/components/ProductDetailView.tsx, unify the top star rating summary with the live /api/reviews state once loaded:
+>      * While reviewsLoading is true, show a subtle loading indicator instead of conflicting static numbers.
+>      * Once loaded, if totalCount > 0 show live averageRating and totalCount; if totalCount === 0 show a friendly 'No buyer reviews yet' link jumping to #pdp-reviews-heading (never show a static 4.8 (24) above a '0 reviews' section).
+>
+> Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 
 **Dispatch Status:** `completed (exit 1)`
