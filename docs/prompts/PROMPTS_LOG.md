@@ -2190,3 +2190,13 @@
 > Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 
 **Outcome:** (P-179) Enriched `GET /api/account/orders` (50 orders, typed PII-free `items` parsed from `addressSnapshot.itemsJson`, summary KPIs with `totalSpentPaisa` excluding cancelled/refunded). Added `AccountOrdersStatement.tsx` (printable statement table + KPI cards + filters + CSV with formula-injection guard, unified expandable My Orders list, token-only styling, print CSS in `globals.css`), wired into `AccountPortal.tsx`, and added "My Orders & Statement" (`/account#orders`) link to `PortalAccountMenu.tsx`. `pnpm check:no-hex && pnpm typecheck && pnpm lint` pass (1 pre-existing warning in `ManualProductPanel.tsx`).
+
+---
+
+### P-180 · 2026-12-21 12:25 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> push it to gh
+
+**Outcome:** Confirmed origin/main is already up to date at f0bf644 (all trust packs, Docker AUTH_URL fix, and My Orders & Purchase Statement already pushed to GitHub). Committed and pushed P-180 prompt log.

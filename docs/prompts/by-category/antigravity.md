@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 403
-- **Human prompts (`P-NNN`):** 159
+- **Entries in this file:** 404
+- **Human prompts (`P-NNN`):** 160
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-178 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 403 / 470
-- **Generated:** 2026-12-21 12:18 (+06:00)
+- **Entry IDs:** P-001 – P-180 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 404 / 471
+- **Generated:** 2026-12-21 12:25 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 403** — 159 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 404** — 160 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 159 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 160 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -39,8 +39,8 @@
 | `gemini-neon` | 15 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
+| `Gemini Helium (Medium)` | 8 |
 | `claude-opus-5-5-high` | 7 |
-| `Gemini Helium (Medium)` | 7 |
 | `gemini-3.5-flash-lite` | 2 |
 | `Gemini 4 Neon (High)` | 1 |
 | `Gemini 4 Neon (Medium)` | 1 |
@@ -50,7 +50,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 403 |
+| `Antigravity` | 404 |
 
 ### Counts by role (delegated prompts)
 
@@ -174,7 +174,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 65 |
+| `antigravity` | 66 |
 
 ### Counts by effort
 
@@ -183,7 +183,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 65 |
+| `medium` | 66 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -191,7 +191,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 159 |
+| `logged (human prompt)` | 160 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -314,7 +314,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 159
+## Human Prompts (`P-NNN`) — 160
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2229,7 +2229,19 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 > there should be one order list that what i have order. there should be also a statement of previous purchases
 
-**Outcome:** PENDING: enriching /api/account/orders and building Order List + printable/CSV Purchase Statement via OpenCode DeepSeek, then rebuilding Docker app
+**Outcome:** Built and pushed unified Order List & Statement of Previous Purchases (dc91b6b via OpenCode DeepSeek SA-289): enriched GET /api/account/orders with PII-free parsed items + financial summary KPIs, added AccountOrdersStatement.tsx (KPIs, status filters, printable PDF + CSV export with formula-injection guard, expandable line items, Track & Request Return links), updated AccountPortal.tsx and PortalAccountMenu.tsx. Docker rebuild timed out reaching registry-1.docker.io; left command for user to rebuild once network reaches Docker Hub.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-180`)
+
+### P-180 · 2026-12-21 12:25 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `d8970a86-c0d4-4128-9334-bc1aa0722bd4`
+
+**Prompt (verbatim):**
+
+> push it to gh
+
+**Outcome:** PENDING: verifying origin/main is up to date and pushing any remaining commits
 
 ## Delegated Prompts (`SA-NNN`) — 244
 
