@@ -6711,3 +6711,69 @@
 > Run `cd app && pnpm check:no-hex && pnpm typecheck && pnpm lint` at the end and fix any errors you introduce.
 
 **Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-290 · 2026-12-22 11:58 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` · Effort: `Default` · Role: Tier-0A Builder (p2-header-jsonld) · Target: `worktree:p2-header-jsonld`
+
+**Delegated Prompt (verbatim):**
+
+> You are building Phase 2 remaining items for Haat inside app/. Do strictly these two surgical edits and nothing else:
+> 1. In app/src/components/VisualDemoStorefront.tsx, replace the duplicate inline <header className="haat-glass sticky top-0 z-40 border-b">...</header> (around lines 348-389) with <SiteHeader locale={locale} userRole={userRole} active="home" /> imported from ./SiteHeader. Remove any unused imports from VisualDemoStorefront.tsx caused by this replacement (check carefully before removing).
+> 2. In app/src/app/[locale]/products/[slug]/page.tsx, add a safe JSON-LD <script type="application/ld+json"> with schema.org Product, Offer (priceCurrency: "BDT", price in major BDT = pricePaisa / 100, availability InStock/OutOfStock), and AggregateRating (only if ratingCount > 0, never fabricate). Escape '<' as '\u003c' inside JSON.stringify to prevent XSS. Follow existing imports and style in that file.
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After editing, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 1)`
+
+---
+
+### SA-291 · 2026-12-22 11:59 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p2-header-jsonld) · Target: `worktree:p2-header-jsonld`
+
+**Delegated Prompt (verbatim):**
+
+> You are building Phase 2 remaining items for Haat inside app/. Do strictly these two surgical edits and nothing else:
+> 1. In app/src/components/VisualDemoStorefront.tsx, replace the duplicate inline <header className="haat-glass sticky top-0 z-40 border-b">...</header> (around lines 348-389) with <SiteHeader locale={locale} userRole={userRole} active="home" /> imported from ./SiteHeader. Remove any unused imports from VisualDemoStorefront.tsx caused by this replacement (check carefully before removing).
+> 2. In app/src/app/[locale]/products/[slug]/page.tsx, add a safe JSON-LD <script type="application/ld+json"> with schema.org Product, Offer (priceCurrency: "BDT", price in major BDT = pricePaisa / 100, availability InStock/OutOfStock), and AggregateRating (only if ratingCount > 0, never fabricate). Escape '<' as '\u003c' inside JSON.stringify to prevent XSS. Follow existing imports and style in that file.
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After editing, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-292 · 2026-12-22 12:01 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p4-commercial-api) · Target: `worktree:p4-commercial-api`
+
+**Delegated Prompt (verbatim):**
+
+> You are building Phase 4 Commercial API Gateway routes (P4-13) inside app/. Create strictly these three new route files reusing existing pure helpers (do NOT duplicate business logic):
+> 1. app/src/app/api/v1/bd/geo/route.ts — GET endpoint returning Bangladesh divisions/districts/upazilas using @/lib/bd-geo (rate limit 60/min/IP via consumeRateLimit from @/lib/rate-limit, optional ?division= or ?district= query filter, RFC 9457 error via rfc9457Error from @/lib/api-key-auth on invalid params or 429). Cache-Control: public, s-maxage=3600.
+> 2. app/src/app/api/v1/bd/shipping-quote/route.ts — POST endpoint with rate limit (60/min/IP), strict Zod validation for district/zone and subtotalPaisa/sellerCount, returning delivery zone, fee, ETA, and free-shipping eligibility using @/lib/bd-delivery. Return RFC 9457 errors on 400/429. Cache-Control: no-store.
+> 3. app/src/app/api/v1/ai/fit-predict/route.ts — POST endpoint with rate limit (60/min/IP), strict Zod validation matching the input type of @/lib/smart-fit, returning the deterministic fit recommendation using @/lib/smart-fit. Return RFC 9457 errors on 400/429. Cache-Control: no-store.
+> Read @/lib/bd-geo.ts, @/lib/bd-delivery.ts, @/lib/smart-fit.ts, and @/lib/api-key-auth.ts first so types and function names are exact. Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-293 · 2026-12-22 12:01 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p4-agent-api) · Target: `worktree:p4-agent-api`
+
+**Delegated Prompt (verbatim):**
+
+> You are building Phase 4 Agent-Ready Storefront API (P4-06) inside app/. Create strictly these two new route files (matching the endpoints declared in app/src/lib/agent-feed.ts):
+> 1. app/src/app/api/agent/v1/feed.json/route.ts — GET endpoint using asAnon() from @/db to read active+approved products joined with sellers and categories (no PII, no secrets). Return JSON { version: "1.0", currency: "BDT", generatedAt, count, items: [{ id, slug, titleEn, titleBn, pricePaisa, priceBdt, categorySlug, sellerName, imageUrl, inStock }] } with Cache-Control: public, s-maxage=60, stale-while-revalidate=120.
+> 2. app/src/app/api/agent/v1/products/route.ts — GET endpoint with rate limit (consumeRateLimit from @/lib/rate-limit, 60/min/IP), Zod validation for optional q (1..80), category (slug), limit (1..50 default 20), offset (0..1000 default 0). Use asAnon() from @/db and existing search normalization (app/src/lib/search-normalize.ts) if q is provided. Return RFC 9457 Problem Details (rfc9457Error from @/lib/api-key-auth) on 400/429/500. Return { items, total, limit, offset } with no PII.
+> Inspect app/src/app/api/ads/sponsored/route.ts and app/src/modules/catalog/queries.ts first to match exact table/column names and coding conventions. Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+### SA-294 · 2026-12-22 12:04 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p3-p45-ads-returns) · Target: `worktree:p3-p45-ads-returns`
+
+**Delegated Prompt (verbatim):**
+
+> You are building two genuinely missing endpoints inside app/ for Phase 3 and Phase 4.5:
+> 1. app/src/app/api/ads/events/route.ts — POST endpoint to record ad impressions and clicks (strict Zod validation for campaignId UUID, eventType "impression" | "click", placement from AD_PLACEMENTS in @/lib/ad-market-schema). First inspect app/src/db/schema.ts (adCampaigns, adEvents or similar) and app/src/app/api/ads/sponsored/route.ts so you use exact table/column names and existing RLS/grants. Rate-limit by IP (consumeRateLimit from @/lib/rate-limit, 120/min/IP). Dedupe repeated clicks per campaign+IP bucket inside a short window using rate-limit key so clicks cannot be spammed. Return 202/200 JSON { recorded: true, eventType } with Cache-Control: no-store.
+> 2. app/src/app/api/orders/return/route.ts — POST endpoint mirroring app/src/app/api/orders/cancel/route.ts (read it first!) for post-delivery return requests. Accept strict Zod body { orderNumber, token?, reason (10..500 chars), refundMethod?: "bkash" | "nagad" | "rocket" | "original", refundWallet?: string }. Verify ownership via auth() session userId OR timing-safe guest_token_hash check. Require order.status === "delivered". Use a transaction to record the return request cleanly using existing schema columns (check orders/shipments/admin_audit_logs in schema.ts — do NOT invent columns that don't exist; if no return_requests table exists, safely update order/shipment status only if allowed by schema enum, or record in admin_audit_logs/dev_email_inbox and explain in JSON response). Return 200/202 JSON with Cache-Control: no-store.
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`

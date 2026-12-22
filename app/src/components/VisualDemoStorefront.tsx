@@ -32,12 +32,9 @@ import {
 import { formatPaisaToBdt } from "@/lib/format";
 import type { ConciergeMatch } from "@/lib/concierge-engine";
 import type { HaatRole } from "@/lib/rbac";
-import { PortalAccountMenu } from "./PortalAccountMenu";
 import { TrustedBrandsMarquee } from "./TrustedBrandsMarquee";
 import { useBag } from "./BagContext";
-import { BrandWordmark } from "./BrandWordmark";
-import { LocaleSwitcher } from "./LocaleSwitcher";
-import { ThemeToggle } from "./ThemeToggle";
+import { SiteHeader } from "./SiteHeader";
 
 const ProductQuickViewModal = dynamic(
   () => import("./ProductQuickViewModal").then((m) => m.ProductQuickViewModal),
@@ -345,48 +342,7 @@ export function VisualDemoStorefront({
   return (
     <div className="min-h-screen bg-bg text-ink pb-20 md:pb-0">
       {/* Calm Editorial Sticky Glass Header */}
-      <header className="haat-glass sticky top-0 z-40 border-b">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-8">
-            <BrandWordmark locale={locale} />
-            <nav
-              aria-label={locale === "bn" ? "মূল নেভিগেশন" : "Main navigation"}
-              className="hidden md:flex items-center gap-6 text-sm text-ink-muted"
-            >
-              <Link href="/shop" className="hover:text-ink transition-colors">
-                {tNav("shop")}
-              </Link>
-              <Link href="/makers" className="hover:text-ink transition-colors">
-                {tNav("makers")}
-              </Link>
-              <Link href="/sell" className="hover:text-ink transition-colors">
-                {tNav("sell")}
-              </Link>
-              <Link href="/track" className="hover:text-ink transition-colors">
-                {tNav("track")}
-              </Link>
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <PortalAccountMenu locale={locale} userRole={userRole} />
-            <LocaleSwitcher />
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setBagOpen(true)}
-              aria-label={tNav("cart")}
-              className="haat-press relative inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-4 text-xs font-medium text-primary-fg hover:bg-primary-hover"
-            >
-              <ShoppingBag className="h-4 w-4" />
-              <span className="hidden sm:inline">{tNav("cart")}</span>
-              <span className="tabular-price rounded-full bg-surface/20 px-1.5 py-0.5 text-[11px] font-semibold">
-                {bagCount}
-              </span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <SiteHeader locale={locale} userRole={userRole} active="home" />
 
       <main>
         {/* Full-Bleed Dhaka Golden-Hour Editorial Hero */}

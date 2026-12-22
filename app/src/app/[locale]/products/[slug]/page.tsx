@@ -58,8 +58,40 @@ export default async function ProductPage({
     );
   }
 
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: safeLocale === "bn" ? product.titleBn : product.titleEn,
+    description:
+      safeLocale === "bn" ? product.descriptionBn : product.descriptionEn,
+    image: product.heroImage,
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "BDT",
+      price: (product.pricePaisa / 100).toFixed(2),
+      availability:
+        product.stockCount > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
+    },
+    ...(product.reviewCount > 0 && Number.isFinite(product.rating)
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: product.rating,
+            reviewCount: product.reviewCount,
+          },
+        }
+      : {}),
+  };
+  const jsonLd = JSON.stringify(productJsonLd).replace(/</g, "\\u003c");
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      />
       <SiteHeader
         locale={safeLocale}
         userRole={isHaatRole(session?.user?.role) ? session.user.role : null}
