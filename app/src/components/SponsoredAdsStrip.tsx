@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Megaphone } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { formatPaisaToBdt } from "@/lib/format";
+import type { AdPlacement } from "@/lib/ad-market-schema";
 import type { DemoProduct } from "@/modules/catalog/demo-catalog";
 
 interface SponsoredCampaign {
@@ -17,15 +18,19 @@ interface SponsoredCampaign {
 export function SponsoredAdsStrip({
   locale,
   products,
+  placement,
 }: {
   locale: "en" | "bn";
   products: DemoProduct[];
+  placement?: AdPlacement;
 }) {
   const [campaigns, setCampaigns] = useState<SponsoredCampaign[]>([]);
 
   useEffect(() => {
     let active = true;
-    fetch("/api/ads/sponsored?limit=4")
+    const params = new URLSearchParams({ limit: "4" });
+    if (placement) params.set("placement", placement);
+    fetch(`/api/ads/sponsored?${params.toString()}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data: { campaigns?: unknown } | null) => {
         if (!active || !data || !Array.isArray(data.campaigns)) return;
@@ -45,7 +50,7 @@ export function SponsoredAdsStrip({
     return () => {
       active = false;
     };
-  }, []);
+  }, [placement]);
 
   const matched = campaigns
     .map((campaign) => ({

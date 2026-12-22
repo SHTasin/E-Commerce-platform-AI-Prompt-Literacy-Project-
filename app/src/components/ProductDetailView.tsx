@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -25,9 +25,13 @@ import {
   estimateBdShippingPaisa,
   formatPaisaToBdt,
 } from "@/lib/format";
-import type { DemoProduct } from "@/modules/catalog/demo-catalog";
+import {
+  ALL_DEMO_PRODUCTS,
+  type DemoProduct,
+} from "@/modules/catalog/demo-catalog";
 import { useBag } from "./BagContext";
 import { SmartFitWidget } from "./SmartFitWidget";
+import { SponsoredAdsStrip } from "./SponsoredAdsStrip";
 
 const DorDamModal = dynamic(
   () => import("./DorDamModal").then((mod) => mod.DorDamModal),
@@ -274,6 +278,13 @@ export function ProductDetailView({
     activeDelivery.division,
     activeDelivery.district,
     activeDelivery.upazila
+  );
+  const sponsoredProducts = useMemo(
+    () =>
+      ALL_DEMO_PRODUCTS.some((item) => item.id === product.id)
+        ? ALL_DEMO_PRODUCTS
+        : [product, ...ALL_DEMO_PRODUCTS],
+    [product]
   );
 
   return (
@@ -885,6 +896,14 @@ export function ProductDetailView({
           </div>
         </div>
       </section>
+
+      <div className="mt-12">
+        <SponsoredAdsStrip
+          locale={locale}
+          products={sponsoredProducts}
+          placement="pdp_related"
+        />
+      </div>
 
       {dorDamOpen && (
         <DorDamModal

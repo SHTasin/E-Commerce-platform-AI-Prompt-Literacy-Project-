@@ -6,32 +6,32 @@
 
 - **Category:** OpenCode
 - **Harness tag:** `OpenCode`
-- **Entries in this file:** 62
-- **Human prompts (`P-NNN`):** 25
-- **Delegated prompts (`SA-NNN`):** 37
-- **Entry IDs:** P-109 – P-186 (human) · SA-128 – SA-294 (delegated)
-- **Share of all prompts:** 62 / 483
-- **Generated:** 2026-12-22 12:05 (+06:00)
+- **Entries in this file:** 70
+- **Human prompts (`P-NNN`):** 29
+- **Delegated prompts (`SA-NNN`):** 41
+- **Entry IDs:** P-109 – P-193 (human) · SA-128 – SA-298 (delegated)
+- **Share of all prompts:** 70 / 493
+- **Generated:** 2026-12-22 12:17 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 62** — 25 human (`P-NNN`) + 37 delegated (`SA-NNN`)
+**Total entries: 70** — 29 human (`P-NNN`) + 41 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 25 |
-| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 37 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 29 |
+| Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 41 |
 
 ### Counts by model
 
 | Model | Entries |
 |---|---:|
-| `opencode/deepseek-v4.1-flash-free` | 19 |
+| `opencode/deepseek-v4.1-flash-free` | 24 |
 | `bifrost/tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 13 |
-| `deepseek-v4.1-flash-free` | 9 |
+| `deepseek-v4.1-flash-free` | 12 |
 | `mimo-v2.6-flash-free` | 6 |
 | `opencode/mimo-v2.6-flash-free` | 5 |
 | `tokenrouter/deepseek/deepseek-v4.1-flash-1214-free` | 4 |
@@ -45,33 +45,33 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `OpenCode` | 62 |
+| `OpenCode` | 70 |
 
 ### Counts by harness
 
 | Harness | Entries |
 |---|---:|
-| `OpenCode` | 25 |
-| `OpenCode CLI (opencode v2.6.4)` | 21 |
+| `OpenCode` | 29 |
+| `OpenCode CLI (opencode v2.6.4)` | 25 |
 | `OpenCode CLI (opencode v2.5.1)` | 16 |
 
 ### Counts by effort
 
 | Effort | Entries |
 |---|---:|
-| `Default` | 59 |
+| `Default` | 67 |
 | `High` | 3 |
 
 ### Counts by status
 
 | Status | Entries |
 |---|---:|
-| `completed (exit 0)` | 30 |
-| `logged (human prompt)` | 25 |
+| `completed (exit 0)` | 34 |
+| `logged (human prompt)` | 29 |
 | `quota_exhausted (exit 42 -> failover to Cline CLI free)` | 4 |
 | `completed (exit 1)` | 3 |
 
-## Human Prompts (`P-NNN`) — 25
+## Human Prompts (`P-NNN`) — 29
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -752,7 +752,71 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 
 **Outcome:** Created `app/src/app/api/ads/events/route.ts` (Zod + IP rate limit 120/min + click dedupe + atomic ad_campaigns counters) and `app/src/app/api/orders/return/route.ts` (Zod + ownership/guest token + delivered gate + dev_email_inbox/admin_audit_logs records). `pnpm typecheck`, `pnpm lint` (0 errors), and `pnpm check:no-hex` pass.
 
-## Delegated Prompts (`SA-NNN`) — 37
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-189`)
+
+### P-189 · 2026-12-22 12:09 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d63a22c88ffePcLTv6nXvRCBtB`
+
+**Prompt (verbatim):**
+
+> You are building Phase 4 Visual Photo Search (P4-02) and AI Virtual Dress Trial (P4-07) inside app/. Create strictly these three files:
+> 1. app/src/app/api/search/visual/route.ts — POST endpoint accepting multipart/form-data with field 'image'. Validate magic bytes (JPEG FF D8 FF, PNG 89 50 4E 47, WebP RIFF..WEBP), enforce <= 5 MB limit, rate-limit 20/min/IP via consumeRateLimit. Never write uploaded bytes to disk. Derive matching catalog products cleanly using asAnon() + createSearchQueryMatcher (fallback to featured active approved products if filename yields no keywords), returning { matches: [...], mode: 'heuristic-fallback', note } with no PII and Cache-Control: no-store.
+> 2. app/src/app/api/tryon/route.ts — POST endpoint accepting strict Zod JSON { productId UUID, garmentImageUrl safe relative/https URL, presetId enum('dhaka-studio'|'eid-courtyard'|'minimal-linen'|'festive-night') }. Rate-limit 15/min/IP. Return a safe offline 2D drape fallback preview payload { status: 'ready', mode: 'offline-drape-fallback', presetId, garmentImageUrl, privacyTtlSeconds: 3600, message } with Cache-Control: no-store (never call external paid APIs or store user photos).
+> 3. app/src/app/[locale]/search/visual/page.tsx — clean bilingual (EN/BN) server/client page using CSS tokens only (zero raw hex colors), SiteHeader, Footer, drag-and-drop/file-picker upload calling POST /api/search/visual, showing matched products with links to /products/[slug]. (Put client component in app/src/components/VisualSearchClient.tsx if needed for Next.js App Router.)
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Outcome:** Created `app/src/app/api/search/visual/route.ts`, `app/src/app/api/tryon/route.ts`, `app/src/app/[locale]/search/visual/page.tsx`, and `app/src/components/VisualSearchClient.tsx`. Lint and no-hex pass; `pnpm typecheck` is blocked only by pre-existing TS7034/TS7005 errors in unrelated untracked `app/src/app/api/agent/v1/checkout-sessions/route.ts` (created by another worker).
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-190`)
+
+### P-190 · 2026-12-22 12:09 (+06:00) · Harness: `OpenCode` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d63a253dbffexwcr4GUDQW565x`
+
+**Prompt (verbatim):**
+
+> You are building Phase 3 Buyer<->Seller Messaging API (P3-05) inside app/. First inspect app/src/db/schema.ts to see the exact conversations and messages table definitions (do NOT invent tables or columns that don't exist; if they exist use them with asUser() RLS!). Create strictly these files:
+> 1. app/src/lib/messaging-schema.ts — pure Zod schemas for creating a conversation/message (sendMessageSchema: conversationId UUID optional, sellerId UUID optional, productId UUID optional, body 1..2000 chars trimmed, attachmentUrl optional safe relative/https URL) and listMessagesQuerySchema (conversationId UUID optional, limit 1..100 default 50).
+> 2. app/src/lib/__tests__/messaging-schema.test.ts — unit tests covering valid/invalid payloads, length limits, URL safety, UUID validation.
+> 3. app/src/app/api/messages/route.ts — GET (auth required 401, rate limit 60/min/user, list user's conversations or messages for a conversationId via asUser() RLS) and POST (assertSameOriginJson, auth required 401, rate limit 30/min/user, strict Zod, inserts message via asUser() RLS; if no conversationId provided creates/reuses conversation with sellerId). Cache-Control: no-store on all responses.
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex && pnpm test:run -- messaging-schema
+
+**Outcome:** Created `app/src/lib/messaging-schema.ts`, `app/src/lib/__tests__/messaging-schema.test.ts` (15 tests), and `app/src/app/api/messages/route.ts` (GET/POST auth, 60/30 per-min per-user rate limits, strict Zod, `asUser()` RLS, no-store). Note: `conversations`/`messages` tables are absent from `app/src/db/schema.ts` and migrations, so the route verifies table presence and returns 503 until provisioned; typecheck, lint (1 pre-existing warning), check:no-hex, and tests all pass.
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-192`)
+
+### P-192 · 2026-12-22 12:09 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d63a1dda8ffer4KcuyfE27zGue`
+
+**Prompt (verbatim):**
+
+> You are completing two small, clean tasks:
+> 1. In app/src/components/ProductDetailView.tsx, inspect app/src/components/SponsoredAdsStrip.tsx and wire <SponsoredAdsStrip ... placement='pdp_related' /> (if SponsoredAdsStrip supports a placement prop; otherwise leave it cleanly optional without breaking ShopCatalog.tsx) near the bottom of the PDP so sponsored related items show using CSS tokens only. Zero raw hex colors.
+> 2. Clean up docs/trackers/REMAINING.md: remove the duplicated second Burn-Down Summary table at lines 24-35, and reconcile completed items against what is actually present on main (header unification, PDP JSON-LD, /api/agent/v1/feed.json, /api/agent/v1/products, /api/agent/v1/checkout-sessions, /api/v1/bd/geo, /api/v1/bd/shipping-quote, /api/v1/ai/fit-predict, /api/ads/events, /api/orders/return, Trust Packs 1-3, P1.5-03 approved). Keep REMAINING.md crisp and accurate.
+> Do NOT touch other files, do NOT add any .md files inside app/. After editing, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Outcome:** Added optional `placement` prop to `SponsoredAdsStrip.tsx`, wired `pdp_related` strip into `ProductDetailView.tsx` with token-only styling; deduped and reconciled `docs/trackers/REMAINING.md` (removed duplicate table, updated partials/counts). `pnpm lint` and `pnpm check:no-hex` pass; full `pnpm typecheck` blocked only by unrelated untracked files (`checkout-sessions`, `messages`), scoped typecheck of edited files passes.
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Human prompt (`P-193`)
+
+### P-193 · 2026-12-22 12:10 (+06:00) · Harness: `OpenCode` · Model: `deepseek-v4.1-flash-free` · Effort: `Default` · Session `ses_d63a204c9ffeERZI9c6K4DnrnL`
+
+**Prompt (verbatim):**
+
+> You are building Phase 4 Agent Checkout & Commercial API Gateway & Developer Dashboard (P4-06, P4-13, P4-16) inside app/. First inspect app/src/app/api/agent/v1/products/route.ts and app/src/lib/api-key-auth.ts for exact conventions. Create strictly these files:
+> 1. app/src/app/api/v1/products/route.ts — GET public catalog endpoint (rate limit 60/min/IP, Zod category/limit/offset, asAnon(), RFC 9457 errors, no PII, Cache-Control: public, s-maxage=60).
+> 2. app/src/app/api/v1/search/route.ts — GET search endpoint (rate limit 60/min/IP, Zod q 1..80 + limit 1..50, asAnon() + createSearchQueryMatcher, RFC 9457 errors, no PII, Cache-Control: no-store).
+> 3. app/src/app/api/agent/v1/checkout-sessions/route.ts — POST endpoint with rate limit 30/min/IP, strict Zod body { items: [{ slug or productId, quantity 1..20 }] (1..25 items), locale?: 'en'|'bn' }. Look up authoritative prices from DB via asAnon() (NEVER trust client price), compute subtotalPaisa/subtotalBdt, NEVER auto-charge or create fake orders, and return 201 { sessionId, status: 'awaiting_buyer', currency: 'BDT', items, subtotalPaisa, subtotalBdt, approvalUrl: '/<locale>/checkout', expiresAt } with Cache-Control: no-store and RFC 9457 errors.
+> 4. app/src/app/[locale]/developers/dashboard/page.tsx — clean bilingual (EN/BN) Developer Portal Dashboard using CSS tokens only (zero raw hex colors), SiteHeader, Footer, and a clean tabbed layout (API Keys, Usage & Metering, Webhooks, Billing Plans: Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999). Put client tabs component in app/src/components/DeveloperDashboardClient.tsx if needed.
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Outcome:** Created [`app/src/app/api/v1/products/route.ts`](../../app/src/app/api/v1/products/route.ts), [`app/src/app/api/v1/search/route.ts`](../../app/src/app/api/v1/search/route.ts), [`app/src/app/api/agent/v1/checkout-sessions/route.ts`](../../app/src/app/api/agent/v1/checkout-sessions/route.ts), [`app/src/app/[locale]/developers/dashboard/page.tsx`](../../app/src/app/%5Blocale%5D/developers/dashboard/page.tsx), and [`app/src/components/DeveloperDashboardClient.tsx`](../../app/src/components/DeveloperDashboardClient.tsx) with `haat_anon` RLS pricing, RFC 9457 errors, rate limits, strict Zod validation, and a bilingual token-only tabbed dashboard. Passed `pnpm typecheck`, `pnpm lint` (0 errors; 1 pre-existing warning in unrelated `ManualProductPanel.tsx`), and `pnpm check:no-hex` (0 raw hex colors).
+
+## Delegated Prompts (`SA-NNN`) — 41
 
 _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md). Each entry preserves its original `SA-NNN` header (ID, timestamp, harness, model, effort, role, target), verbatim prompt, and dispatch status._
 
@@ -1720,5 +1784,69 @@ _Delegated prompts copied verbatim from [`docs/prompts/SUBAGENT_PROMPTS_LOG.md`]
 > 1. app/src/app/api/ads/events/route.ts — POST endpoint to record ad impressions and clicks (strict Zod validation for campaignId UUID, eventType "impression" | "click", placement from AD_PLACEMENTS in @/lib/ad-market-schema). First inspect app/src/db/schema.ts (adCampaigns, adEvents or similar) and app/src/app/api/ads/sponsored/route.ts so you use exact table/column names and existing RLS/grants. Rate-limit by IP (consumeRateLimit from @/lib/rate-limit, 120/min/IP). Dedupe repeated clicks per campaign+IP bucket inside a short window using rate-limit key so clicks cannot be spammed. Return 202/200 JSON { recorded: true, eventType } with Cache-Control: no-store.
 > 2. app/src/app/api/orders/return/route.ts — POST endpoint mirroring app/src/app/api/orders/cancel/route.ts (read it first!) for post-delivery return requests. Accept strict Zod body { orderNumber, token?, reason (10..500 chars), refundMethod?: "bkash" | "nagad" | "rocket" | "original", refundWallet?: string }. Verify ownership via auth() session userId OR timing-safe guest_token_hash check. Require order.status === "delivered". Use a transaction to record the return request cleanly using existing schema columns (check orders/shipments/admin_audit_logs in schema.ts — do NOT invent columns that don't exist; if no return_requests table exists, safely update order/shipment status only if allowed by schema enum, or record in admin_audit_logs/dev_email_inbox and explain in JSON response). Return 200/202 JSON with Cache-Control: no-store.
 > Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-295`)
+
+### SA-295 · 2026-12-22 12:13 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p4-visual-tryon) · Target: `worktree:p4-visual-tryon`
+
+**Delegated Prompt (verbatim):**
+
+> You are building Phase 4 Visual Photo Search (P4-02) and AI Virtual Dress Trial (P4-07) inside app/. Create strictly these three files:
+> 1. app/src/app/api/search/visual/route.ts — POST endpoint accepting multipart/form-data with field 'image'. Validate magic bytes (JPEG FF D8 FF, PNG 89 50 4E 47, WebP RIFF..WEBP), enforce <= 5 MB limit, rate-limit 20/min/IP via consumeRateLimit. Never write uploaded bytes to disk. Derive matching catalog products cleanly using asAnon() + createSearchQueryMatcher (fallback to featured active approved products if filename yields no keywords), returning { matches: [...], mode: 'heuristic-fallback', note } with no PII and Cache-Control: no-store.
+> 2. app/src/app/api/tryon/route.ts — POST endpoint accepting strict Zod JSON { productId UUID, garmentImageUrl safe relative/https URL, presetId enum('dhaka-studio'|'eid-courtyard'|'minimal-linen'|'festive-night') }. Rate-limit 15/min/IP. Return a safe offline 2D drape fallback preview payload { status: 'ready', mode: 'offline-drape-fallback', presetId, garmentImageUrl, privacyTtlSeconds: 3600, message } with Cache-Control: no-store (never call external paid APIs or store user photos).
+> 3. app/src/app/[locale]/search/visual/page.tsx — clean bilingual (EN/BN) server/client page using CSS tokens only (zero raw hex colors), SiteHeader, Footer, drag-and-drop/file-picker upload calling POST /api/search/visual, showing matched products with links to /products/[slug]. (Put client component in app/src/components/VisualSearchClient.tsx if needed for Next.js App Router.)
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-296`)
+
+### SA-296 · 2026-12-22 12:14 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p45-ads-and-trackers) · Target: `worktree:p45-ads-and-trackers`
+
+**Delegated Prompt (verbatim):**
+
+> You are completing two small, clean tasks:
+> 1. In app/src/components/ProductDetailView.tsx, inspect app/src/components/SponsoredAdsStrip.tsx and wire <SponsoredAdsStrip ... placement='pdp_related' /> (if SponsoredAdsStrip supports a placement prop; otherwise leave it cleanly optional without breaking ShopCatalog.tsx) near the bottom of the PDP so sponsored related items show using CSS tokens only. Zero raw hex colors.
+> 2. Clean up docs/trackers/REMAINING.md: remove the duplicated second Burn-Down Summary table at lines 24-35, and reconcile completed items against what is actually present on main (header unification, PDP JSON-LD, /api/agent/v1/feed.json, /api/agent/v1/products, /api/agent/v1/checkout-sessions, /api/v1/bd/geo, /api/v1/bd/shipping-quote, /api/v1/ai/fit-predict, /api/ads/events, /api/orders/return, Trust Packs 1-3, P1.5-03 approved). Keep REMAINING.md crisp and accurate.
+> Do NOT touch other files, do NOT add any .md files inside app/. After editing, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-297`)
+
+### SA-297 · 2026-12-22 12:15 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p4-dev-agent-api) · Target: `worktree:p4-dev-agent-api`
+
+**Delegated Prompt (verbatim):**
+
+> You are building Phase 4 Agent Checkout & Commercial API Gateway & Developer Dashboard (P4-06, P4-13, P4-16) inside app/. First inspect app/src/app/api/agent/v1/products/route.ts and app/src/lib/api-key-auth.ts for exact conventions. Create strictly these files:
+> 1. app/src/app/api/v1/products/route.ts — GET public catalog endpoint (rate limit 60/min/IP, Zod category/limit/offset, asAnon(), RFC 9457 errors, no PII, Cache-Control: public, s-maxage=60).
+> 2. app/src/app/api/v1/search/route.ts — GET search endpoint (rate limit 60/min/IP, Zod q 1..80 + limit 1..50, asAnon() + createSearchQueryMatcher, RFC 9457 errors, no PII, Cache-Control: no-store).
+> 3. app/src/app/api/agent/v1/checkout-sessions/route.ts — POST endpoint with rate limit 30/min/IP, strict Zod body { items: [{ slug or productId, quantity 1..20 }] (1..25 items), locale?: 'en'|'bn' }. Look up authoritative prices from DB via asAnon() (NEVER trust client price), compute subtotalPaisa/subtotalBdt, NEVER auto-charge or create fake orders, and return 201 { sessionId, status: 'awaiting_buyer', currency: 'BDT', items, subtotalPaisa, subtotalBdt, approvalUrl: '/<locale>/checkout', expiresAt } with Cache-Control: no-store and RFC 9457 errors.
+> 4. app/src/app/[locale]/developers/dashboard/page.tsx — clean bilingual (EN/BN) Developer Portal Dashboard using CSS tokens only (zero raw hex colors), SiteHeader, Footer, and a clean tabbed layout (API Keys, Usage & Metering, Webhooks, Billing Plans: Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999). Put client tabs component in app/src/components/DeveloperDashboardClient.tsx if needed.
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex
+
+**Dispatch Status:** `completed (exit 0)`
+
+---
+
+**Harness tag:** `OpenCode` · **Source:** Delegated prompt (`SA-298`)
+
+### SA-298 · 2026-12-22 12:17 (+06:00) · Harness: `OpenCode CLI (opencode v2.6.4)` · Model: `opencode/deepseek-v4.1-flash-free` · Effort: `Default` · Role: Tier-0A Builder (p3-messaging-api) · Target: `worktree:p3-messaging-api`
+
+**Delegated Prompt (verbatim):**
+
+> You are building Phase 3 Buyer<->Seller Messaging API (P3-05) inside app/. First inspect app/src/db/schema.ts to see the exact conversations and messages table definitions (do NOT invent tables or columns that don't exist; if they exist use them with asUser() RLS!). Create strictly these files:
+> 1. app/src/lib/messaging-schema.ts — pure Zod schemas for creating a conversation/message (sendMessageSchema: conversationId UUID optional, sellerId UUID optional, productId UUID optional, body 1..2000 chars trimmed, attachmentUrl optional safe relative/https URL) and listMessagesQuerySchema (conversationId UUID optional, limit 1..100 default 50).
+> 2. app/src/lib/__tests__/messaging-schema.test.ts — unit tests covering valid/invalid payloads, length limits, URL safety, UUID validation.
+> 3. app/src/app/api/messages/route.ts — GET (auth required 401, rate limit 60/min/user, list user's conversations or messages for a conversationId via asUser() RLS) and POST (assertSameOriginJson, auth required 401, rate limit 30/min/user, strict Zod, inserts message via asUser() RLS; if no conversationId provided creates/reuses conversation with sellerId). Cache-Control: no-store on all responses.
+> Do NOT modify unrelated files, do NOT use raw hex colors, do NOT add any .md files inside app/. After creating, run: cd app && pnpm typecheck && pnpm lint && pnpm check:no-hex && pnpm test:run -- messaging-schema
 
 **Dispatch Status:** `completed (exit 0)`

@@ -6,23 +6,23 @@
 
 - **Category:** Antigravity (human + sub-agents)
 - **Harness tag:** `Antigravity`
-- **Entries in this file:** 407
-- **Human prompts (`P-NNN`):** 163
+- **Entries in this file:** 409
+- **Human prompts (`P-NNN`):** 165
 - **Delegated prompts (`SA-NNN`):** 244
-- **Entry IDs:** P-001 – P-187 (human) · SA-001 – SA-283 (delegated)
-- **Share of all prompts:** 407 / 483
-- **Generated:** 2026-12-22 12:05 (+06:00)
+- **Entry IDs:** P-001 – P-191 (human) · SA-001 – SA-283 (delegated)
+- **Share of all prompts:** 409 / 493
+- **Generated:** 2026-12-22 12:17 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary
 
-**Total entries: 407** — 163 human (`P-NNN`) + 244 delegated (`SA-NNN`)
+**Total entries: 409** — 165 human (`P-NNN`) + 244 delegated (`SA-NNN`)
 
 ### Counts by source
 
 | Source | Entries |
 |---|---:|
-| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 163 |
+| Human prompts (`P-NNN`, `PROMPTS_LOG.md`) | 165 |
 | Delegated prompts (`SA-NNN`, `SUBAGENT_PROMPTS_LOG.md`) | 244 |
 
 ### Counts by model
@@ -37,7 +37,7 @@
 | `gemini-4-neon-xhigh` | 26 |
 | `Gemini Helium` | 15 |
 | `gemini-neon` | 15 |
-| `Gemini Helium (Medium)` | 11 |
+| `Gemini Helium (Medium)` | 13 |
 | `gemini-4-hydrogen-medium` | 11 |
 | `gemini-helium-tiered-xhigh` | 11 |
 | `claude-opus-5-5-high` | 7 |
@@ -50,7 +50,7 @@
 
 | Harness tag | Entries |
 |---|---:|
-| `Antigravity` | 407 |
+| `Antigravity` | 409 |
 
 ### Counts by role (delegated prompts)
 
@@ -174,7 +174,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `Antigravity (send_message)` | 138 |
 | `Antigravity (invoke_subagent)` | 106 |
 | `Antigravity` | 94 |
-| `antigravity` | 69 |
+| `antigravity` | 71 |
 
 ### Counts by effort
 
@@ -183,7 +183,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | `High` | 162 |
 | `XHigh` | 101 |
 | `Medium` | 73 |
-| `medium` | 69 |
+| `medium` | 71 |
 | `Default` | 2 |
 
 ### Counts by status
@@ -191,7 +191,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | Status | Entries |
 |---|---:|
 | `dispatched` | 236 |
-| `logged (human prompt)` | 163 |
+| `logged (human prompt)` | 165 |
 | `completed` | 8 |
 
 ### Summary counts — roles × models (delegated)
@@ -314,7 +314,7 @@ _Dynamic suffixes such as `(from <id>)` and `(Round 2 Grilling)` are stripped so
 | UX Goldfish Ads & Dashboards Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 | UX Goldfish Storefront Auditor | `Gemini 4 Flash / Hydrogen Tiered High` | 1 |
 
-## Human Prompts (`P-NNN`) — 163
+## Human Prompts (`P-NNN`) — 165
 
 _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](../PROMPTS_LOG.md). Each entry preserves its original `P-NNN` header and verbatim prompt/outcome._
 
@@ -2279,6 +2279,30 @@ _Main-harness user prompts copied verbatim from [`docs/prompts/PROMPTS_LOG.md`](
 > ?
 
 **Outcome:** Answered concisely with remaining AI/engineering tasks (excluding human-only blockers) grouped by core features, testing/benchmarks/security, and housekeeping.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-188`)
+
+### P-188 · 2026-12-22 12:08 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `4b7faac2-bb04-42e4-9e0c-494fcab76bb9`
+
+**Prompt (verbatim):**
+
+> do all the things whick dont required me
+
+**Outcome:** In progress — dispatching 4 parallel OpenCode DeepSeek workers for messaging API, visual search/try-on, commercial API/agent checkout/developer dashboard, and PDP sponsored ads + REMAINING.md refresh.
+
+---
+
+**Harness tag:** `Antigravity` · **Source:** Human prompt (`P-191`)
+
+### P-191 · 2026-12-22 12:09 (+06:00) · Harness: `antigravity` · Model: `Gemini Helium (Medium)` · Effort: `medium` · Session `4b7faac2-bb04-42e4-9e0c-494fcab76bb9`
+
+**Prompt (verbatim):**
+
+> use deepseek for that
+
+**Outcome:** Confirmed all 4 parallel workers are running on OpenCode DeepSeek (opencode/deepseek-v4.1-flash-free).
 
 ## Delegated Prompts (`SA-NNN`) — 244
 

@@ -10,8 +10,8 @@
 - **Human prompts (`P-NNN`):** 0
 - **Delegated prompts (`SA-NNN`):** 12
 - **Entry IDs:** — (human) · SA-100 – SA-229 (delegated)
-- **Share of all prompts:** 12 / 483
-- **Generated:** 2026-12-22 12:05 (+06:00)
+- **Share of all prompts:** 12 / 493
+- **Generated:** 2026-12-22 12:17 (+06:00)
 - **Index:** [`README.md`](./README.md) · **Source logs:** [`../PROMPTS_LOG.md`](../PROMPTS_LOG.md) · [`../SUBAGENT_PROMPTS_LOG.md`](../SUBAGENT_PROMPTS_LOG.md)
 
 ## Summary

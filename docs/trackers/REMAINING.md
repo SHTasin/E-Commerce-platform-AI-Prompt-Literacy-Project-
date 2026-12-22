@@ -10,28 +10,16 @@
 
 | Category | Remaining Items | Blocking? |
 |---|---|---|
-| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
+| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy (`P1-09`) |
 | 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
 | 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
 | 1.7 Phase 1.7 — RLS/API Security Hardening (`P-071`) | **[x] DONE** | ✅ Completed |
-| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **9** | Depends on Phase 1.5 visual approval |
-| 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **8** | Depends on Phase 2 (P3-03 Seller Inventory + P3-06 Coupons & Seller Earnings DONE; remaining: Multi-variant ManualProductPanel, DB cart sync, /admin staff assignment) |
+| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **8** | Phase 1.5 approved; partials noted below |
+| 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **10** | Depends on Phase 2 (`P3-03`, `P3-06`, `P3-13` DONE) |
 | 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
 | 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
 | 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **64** | |
-
-| Category | Remaining Items | Blocking? |
-|---|---|---|
-| 0. Human Blockers (Auth, Decisions, Free-Tier Accounts) | **5** | 🔴 Yes — blocks cloud deploy & Phase 2 kickoff |
-| 1. Phase 1 — Foundation (Cloud Vercel/Secrets deploy `P1-09` only; local core 11/12 DONE) | **1** | Blocked only on free-tier accounts (`H-05`) |
-| 1.5 Phase 1.5 — Pre-Frontend Visual Demo Sign-Off Gate (`P1.5-01..03` DONE) | **[x] DONE** | ✅ Approved 2026-12-17 |
-| 2. Phase 2 — Core Commerce (BD Catalog, Cart, COD/SSLCommerz/Stripe, `/track`, Orders) | **9** | Depends on Phase 1.5 visual approval |
-| 3. Phase 3 — Messaging, Seller Portal & Tabbed Admin Console | **9** | Depends on Phase 2 |
-| 4. Phase 4 — Headline, Mind-Bending Features & Commercial API Platform (`XF-01..25`) | **17** | Depends on Phase 3 |
-| 5. Phase 5 — Autoresearch (Tracks A/B/C), Benchmarks & Security Scans | **11** | Depends on Phase 4 |
-| 6. Phase 6 — Polish, QA Sign-Off, Demo Video, GHCR Pull-Test & Submission | **8** | Final release gate |
-| **TOTAL REMAINING** | **61** | |
+| **TOTAL REMAINING** | **60** | |
 
 ---
 
@@ -59,18 +47,18 @@
 
 ---
 
-## ⬜ 2. Phase 2 — Core Commerce (Bangladesh Market) Not Done Yet (9 items)
+## ⬜ 2. Phase 2 — Core Commerce (Bangladesh Market) Not Done Yet (8 items)
 
 *Target parallel branches: `feat/p2-bd-catalog-search`, `feat/p2-cart-checkout-bd`, `feat/p2-orders-reviews`*
+*Completed on `main`: `P2-04` PDP (gallery, variant chips, BD delivery ETA, Verified BD Maker card, Open-Box COD badge, reviews, JSON-LD `Product`/`Offer`/`AggregateRating`).*
 
 - [ ] **P2-01** (`02-builder-lite` + `image` skill): Build BD seed dataset — 5 categories, ~25 bilingual subcategories, 12 Bangladeshi maker/brand sellers, ~300 products (Tangail/Jamdani/Nakshi Kantha/Sylhet Tea/Sundarbans Honey/etc.) with variants, stock, and compressed AVIF/WebP demo photos.
 - [ ] **P2-02** (`03-builder-fullstack` + `04-ui-craftsman`): Build Category tree pages (SSR/ISR with `revalidateTag`) `[FR-CAT-01]` and URL-persisted multi-facet filters (category, BDT price range, rating, seller, in-stock, sort) `[FR-CAT-02]`.
-- [ ] **P2-04** (`04-ui-craftsman`): Build Product Detail Page (zoomable gallery, variant chips, BD delivery zone ETA widget, Verified BD Maker card, Open-Box COD badge, reviews, JSON-LD `Product`/`Offer`/`AggregateRating`) `[FR-CAT-05]`.
-- [ ] **P2-05** (`03-builder-fullstack`): Build Shopping Cart — guest cookie cart + login merge with stock clamping `[FR-CART-01]`, stock-bounded optimistic stepper `[FR-CART-02]`, interactive BD Zone selector with transparent per-seller shipping + per-seller `৳2,500` free-shipping progress bar + 50% second-seller shipping discount `[FR-CART-03, FR-CART-04, DEC-001]`. **Partial (2026-12-19, `feat/p2-cart-sync`):** per-seller `৳2,500` free-shipping progress bar + `BagContext.syncWithServer()` shipped; ⬜ cookie-based guest cart, explicit login-time merge trigger & 50% second-seller shipping discount still open.
+- [ ] **P2-05** (`03-builder-fullstack`): Build Shopping Cart — guest cookie cart + login merge with stock clamping `[FR-CART-01]`, stock-bounded optimistic stepper `[FR-CART-02]`, interactive BD Zone selector with transparent per-seller shipping + per-seller `৳2,500` free-shipping progress bar + 50% second-seller shipping discount `[FR-CART-03, FR-CART-04, DEC-001]`. **Partial on `main`:** per-seller `৳2,500` free-shipping progress bar + `BagContext.syncWithServer()` shipped; ⬜ cookie-based guest cart, explicit login-time merge trigger & 50% second-seller shipping discount still open.
 - [ ] **P2-06** (`03-builder-fullstack` + `04-ui-craftsman`): Build ≤ 3-step single-page Checkout + Guest Checkout with BD address & phone validation `[FR-PAY-01, NFR-UX-04]`.
 - [ ] **P2-07** (`03-builder-fullstack`): Implement Payments behind `PaymentProvider`: **Cash on Delivery (COD)** `[FR-PAY-04]`, **SSLCommerz Sandbox** (bKash/Nagad/Rocket/BD cards in BDT) `[FR-PAY-03]`, **Stripe Test Mode** `[FR-PAY-02]`, offline local Docker webhook simulator (`/api/sandbox/*` under `HAAT_DEMO_MODE=isolated`), signed webhook verification, idempotency, transactional `SELECT ... FOR UPDATE`, and 15-min lazy stock-reservation expiry `[FR-PAY-05, FIN-01..10]`.
 - [ ] **P2-08** (`03-builder-fullstack`): Build Order History `[FR-ORD-01]`, Order State Machine & Tracking Timeline with simulated BD courier milestones, **token-secured public `/track` page (`orders.guest_token_hash`)** for guest tracking/pre-ship cancel, and **COD return bKash/Nagad refund wallet capture** `[FR-ORD-02, DEC-001]`.
-- [ ] **P2-09** (`03-builder-fullstack`): Build Verified-Buyer Reviews with photo upload `[XF-04]` and Wishlist + back-in-stock alerts `[XF-05]`. **Partial (2026-12-19, `feat/p2-reviews-wishlist`):** `0012_reviews.sql` reviews table + forced RLS + verified-buyer/display-name helpers, `/api/reviews` GET/POST, `/api/wishlist` GET/POST (reusing existing `wishlist_items` policies), and PDP wishlist heart + reviews submit/list UI shipped; ⬜ photo uploads & back-in-stock alerts still open.
+- [ ] **P2-09** (`03-builder-fullstack`): Build Verified-Buyer Reviews with photo upload `[XF-04]` and Wishlist + back-in-stock alerts `[XF-05]`. **Partial on `main`:** `0012_reviews.sql` reviews table + forced RLS + verified-buyer/display-name helpers, `/api/reviews` GET/POST, `/api/wishlist` GET/POST (reusing existing `wishlist_items` policies), and PDP wishlist heart + reviews submit/list UI shipped; ⬜ photo uploads & back-in-stock alerts still open.
 - [ ] **P2-10** (**Phase 2 Gate**): Pass E2E journeys 1–2, `TC-CAT-001..016`, `TC-CART-001..011`, `TC-PAY-001..014`, `FIN-01..10` via `06-verifier-senior`, clean-session `07-tester-qa`, and clean-session `08-bug-finder-security`.
 
 ---
@@ -81,7 +69,7 @@
 
 - [ ] **P3-01** (`03-builder-fullstack` + `04-ui-craftsman`): Build `/sell` "Become a BD Maker/Seller" onboarding + admin approval workflow `[FR-AUTH-05]`.
 - [ ] **P3-02** (`03-builder-fullstack`): Build Seller Product & Variant CRUD + `StorageProvider` uploads + **inline stock/price quick-edit** + **single-photo `en↔bn` AI auto-draft lite (`FR-PM-05`, pulled forward per `DEC-001`)** `[FR-PM-01]`.
-- [ ] **P3-04** (`03-builder-fullstack`): Build Seller Order Queue (accept, pick BD courier, enter tracking number, mark shipped) `[FR-PM-03]`, portable cursor-poll live buyer order updates + Resend/dev-inbox emails `[FR-ORD-03]`, and pre-ship cancel / post-delivery return request `[FR-ORD-04]`.
+- [ ] **P3-04** (`03-builder-fullstack`): Build Seller Order Queue (accept, pick BD courier, enter tracking number, mark shipped) `[FR-PM-03]`, portable cursor-poll live buyer order updates + Resend/dev-inbox emails `[FR-ORD-03]`, and pre-ship cancel / post-delivery return request `[FR-ORD-04]`. **Partial on `main`:** `/api/orders/cancel` + `/api/orders/return` routes and `/track` pre-ship cancel UI shipped; ⬜ seller order queue, live cursor-poll updates & Resend emails still open.
 - [ ] **P3-05** (`03-builder-fullstack`): Build Portable Real-Time Buyer ↔ Seller Messaging (`/api/realtime/events`, typing indicator, read receipts, product/order/image attachments, 3 one-tap Bangla/English seller quick-replies, unread badges, 10-min unread email debounce) `[FR-MSG-01..03, 05, DEC-001]`.
 - [ ] **P3-07** (`03-builder-fullstack`): Build Consolidated Tabbed Admin Console (bulk seller/product moderation queue, support inbox, refund handling, Agent API key manager, `/admin/dev-inbox` in demo mode, `admin_audit_logs`, **staff assignment UI**) `[FR-PM-04, DEC-001]`.
 - [ ] **P3-08** (`03-builder-fullstack`): Build daily maintenance cron route (`/api/cron/daily-maintenance`) authorized by `CRON_SECRET` for Vercel Hobby daily schedule.
@@ -90,9 +78,8 @@
 ### Additional Phase 3 Tasks (Multi-variant & Admin Staff Assignment)
 
 - [ ] **P3-10** (`04-ui-craftsman` + `03-builder-fullstack`): Build **Multi-variant ManualProductPanel** with variant selector chips, live stock display (onHand/reserved/available), and per-variant quick-edit `[FR-PM-01, XF-10]`.
-- [ ] **P3-11** (`03-builder-fullstack`): Implement **DB-backed cart sync** — merge guest cart → logged-in cart server-side on login, persist cart mutations to `cart_items`, and add `/api/cart/sync` endpoint `[FR-CART-01, NFR-UX-05]`. **Partial (2026-12-19, `feat/p2-cart-sync`):** `GET`/`POST /api/cart/sync` (auth + same-origin + rate-limited + Zod + `asUser()` RLS, stock-clamped upsert merge) and `BagContext.syncWithServer()` shipped; ⬜ explicit login-triggered merge hook still open.
+- [ ] **P3-11** (`03-builder-fullstack`): Implement **DB-backed cart sync** — merge guest cart → logged-in cart server-side on login, persist cart mutations to `cart_items`, and add `/api/cart/sync` endpoint `[FR-CART-01, NFR-UX-05]`. **Partial on `main`:** `GET`/`POST /api/cart/sync` (auth + same-origin + rate-limited + Zod + `asUser()` RLS, stock-clamped upsert merge) and `BagContext.syncWithServer()` shipped; ⬜ explicit login-triggered merge hook still open.
 - [ ] **P3-12** (`03-builder-fullstack`): Build **/checkout** single-page checkout with address selection, shipping calculation, COD/SSLCommerz/Stripe integration, and order confirmation `[FR-PAY-01, FR-PAY-02, FR-PAY-03, FR-PAY-04]`.
-- [x] **P3-13** (`03-builder-fullstack`): Built **/admin staff assignment panel** — admin-only `POST /api/admin/staff-assignments`, `getAdminStaffAssignmentData()`, `AdminPanel.tsx` assign/revoke UI with `router.refresh()`, audit logging, and 6 unit tests (merged to `main`).
 
 ---
 
@@ -105,14 +92,14 @@
 - [ ] **P4-03** (`05-ai-concierge-engineer` + `04-ui-craftsman`): Build **Haat Concierge** (`/api/concierge`, Vercel AI SDK + Gemini Free Tier) with all 8 tools, English/Bangla/Banglish understanding, generative UI cards, explicit Approve-gated `CartDiffCard`, prompt-injection delimiters, per-user rate limits, and graceful HTTP 429 fallback to Postgres FTS `[XF-01, G-AI-01..06]`.
 - [ ] **P4-04** (`05-ai-concierge-engineer`): Wire Concierge human handoff (`handoff_to_human`) into real-time Seller/Support chat `[FR-MSG-04]`.
 - [ ] **P4-05** (`05-ai-concierge-engineer`): Build grounded AI review summaries `[XF-04]`, "Similar / Complete the look" recommendations `[XF-07]`, and BD district delivery ETA tool `[XF-14]`.
-- [ ] **P4-06** (`05-ai-concierge-engineer`): Build **Agent-Ready Storefront**: `/.well-known/ucp`, `/llms.txt`, `/api/agent/v1/feed.json`, `/api/agent/v1/products`, `/api/agent/v1/checkout-sessions/*` (Bearer hashed keys, scopes, RFC 9457 errors, `Idempotency-Key`, mandatory `awaiting_buyer` approval link), OpenAPI 3.1 + `/developers` page, and `pnpm agent:demo` CLI `[XF-03]`.
+- [ ] **P4-06** (`05-ai-concierge-engineer`): Build **Agent-Ready Storefront**: `/.well-known/ucp`, `/llms.txt`, `/api/agent/v1/feed.json`, `/api/agent/v1/products`, `/api/agent/v1/checkout-sessions/*` (Bearer hashed keys, scopes, RFC 9457 errors, `Idempotency-Key`, mandatory `awaiting_buyer` approval link), OpenAPI 3.1 + `/developers` page, and `pnpm agent:demo` CLI `[XF-03]`. **Partial on `main`:** `/.well-known/ucp`, `/llms.txt`, `/api/agent/v1/feed.json`, `/api/agent/v1/products`, and `/developers` docs page shipped; ⬜ `/api/agent/v1/checkout-sessions/*` (Bearer hashed keys, scopes, `Idempotency-Key`, mandatory `awaiting_buyer` approval link), OpenAPI 3.1 spec, and `pnpm agent:demo` CLI still open.
 - [ ] **P4-07** (`05-ai-concierge-engineer` + `04-ui-craftsman`): Build **AI Virtual Dress Trial** (`/api/tryon` via free HF ZeroGPU `CatVTON` + `@gradio/client`, client `<canvas>` resize to `768×1024`, 4 pre-cached BD model presets, Before/After slider, 1-hour auto-delete privacy TTL, and offline 2D drape fallback) `[XF-17, TC-AI-014, RT-23]`.
 - [ ] **P4-08** (`05-ai-concierge-engineer`): Build **AI *Dor-Dam* (Bangladeshi *Haat* Bargain & Bundle Negotiator)** (`/api/bargain` on Gemini Flash Free + deterministic 3-round offline fallback, strictly clamping single-use 15-min coupons at or above server-only `products.min_negotiable_price_paisa`) `[XF-18, TC-AI-015, RT-22]`.
 - [ ] **P4-09** (`04-ui-craftsman`): Build **Voice-First Bangla / Banglish / English Shopping** ("বলে কিনুন" using native browser Web Speech API `bn-BD` / `en-US` with graceful unsupported-browser hide) `[XF-19, TC-AI-016]`.
 - [ ] **P4-10** (`04-ui-craftsman` + `05-ai-concierge-engineer`): Build **"See It in Your Dhaka Room" 2D Interactive Visualizer** (60fps zero-WebGL HTML5 Canvas drag/scale/shadow blend + 3 Dhaka room presets + Gemini Flash Vision Free room-harmony stylist check) `[XF-20, TC-AI-017]`.
 - [ ] **P4-11** (`02-builder-lite` + `05-ai-concierge-engineer`): Build **South Asian Smart Fit & Size Predictor** ("My Exact Fit" — deterministic < 1ms TS sizing model + Dhaka-summer fabric shrink tip + saved fit profile) `[XF-21, TC-AI-018]`.
 - [ ] **P4-12** (`05-ai-concierge-engineer`): Build frozen evaluation harnesses with 20% held-out splits: `evals/search/` (60 en/bn/Banglish queries), `evals/concierge/` (30 scenarios + all 23 `docs/security/llm-redteam-cases.yaml` cases `RT-01`–`RT-23`), and `evals/visual/` (40 photo queries) `[B7, B8, B9, SEC-10]`.
-- [ ] **P4-13** (`03-builder-fullstack`): Build Commercial API Gateway (`src/modules/api-platform/`: `/api/v1/products`, `/search`, `/bd/geo`, `/bd/shipping-quote`, `/ai/fit-predict`, `/ai/concierge`, `/ai/bargain-quote`) with prefix + timing-safe SHA-256 `api_keys` auth, scope checks, 24h key rotation, and RFC 9457 errors `[XF-22, TC-API-001..003]`.
+- [ ] **P4-13** (`03-builder-fullstack`): Build Commercial API Gateway (`src/modules/api-platform/`: `/api/v1/products`, `/search`, `/bd/geo`, `/bd/shipping-quote`, `/ai/fit-predict`, `/ai/concierge`, `/ai/bargain-quote`) with prefix + timing-safe SHA-256 `api_keys` auth, scope checks, 24h key rotation, and RFC 9457 errors `[XF-22, TC-API-001..003]`. **Partial on `main`:** `/api/v1/bd/geo`, `/api/v1/bd/shipping-quote`, and `/api/v1/ai/fit-predict` shipped (RFC 9457 errors + IP rate limits); ⬜ `/api/v1/products`, `/search`, `/ai/concierge`, `/ai/bargain-quote`, scoped `api_keys` auth/scope checks/24h rotation, and `src/modules/api-platform/` still open.
 - [ ] **P4-14** (`03-builder-fullstack`): Build Postgres `UNLOGGED` RPM rate-limiter + atomic monthly quota metering (`api_usage_monthly`, weighted 10-unit AI calls, `RateLimit-*` headers) + API plan subscriptions (Sandbox ৳0 / Starter ৳1,499 / Growth ৳4,999 via SSLCommerz Sandbox, Stripe Billing Test & Docker simulator) `[XF-24, TC-API-004..005]`.
 - [ ] **P4-15** (`03-builder-fullstack`): Build Signed Outbound Webhooks (`webhook_endpoints`, `webhook_deliveries`, `X-Haat-Signature` HMAC-SHA256, 3× retry backoff, DNS/private-IP anti-SSRF blocker, "Send Test Event") `[XF-25, TC-API-006..007]`.
 - [ ] **P4-16** (`04-ui-craftsman` + `03-builder-fullstack`): Build Public `/developers` (Scalar OpenAPI 3.1 playground + BDT/USD pricing calculator) & Tabbed `/developers/dashboard` (Keys, Usage & Metering, Webhooks & Logs, Billing/Invoices) + `/admin` API Revenue tab `[XF-23, TC-API-008]`.
